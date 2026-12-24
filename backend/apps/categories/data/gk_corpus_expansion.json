@@ -1,0 +1,497 @@
+{
+  "sources": [
+    {
+      "title": "Constitution of India (Bare Act)",
+      "publisher": "Ministry of Law and Justice, Government of India",
+      "source_type": "GOVERNMENT",
+      "url": "https://legislative.gov.in/constitution-of-india/",
+      "reliability_tier": "PRIMARY"
+    },
+    {
+      "title": "NCERT Science & Social Science Textbooks",
+      "publisher": "National Council of Educational Research and Training",
+      "source_type": "TEXTBOOK",
+      "url": "https://ncert.nic.in/textbook.php",
+      "reliability_tier": "PRIMARY"
+    },
+    {
+      "title": "ISRO Missions & Spacecraft Archive",
+      "publisher": "Indian Space Research Organisation",
+      "source_type": "GOVERNMENT",
+      "url": "https://www.isro.gov.in/",
+      "reliability_tier": "PRIMARY"
+    },
+    {
+      "title": "Reserve Bank of India Reference Archive",
+      "publisher": "Reserve Bank of India",
+      "source_type": "GOVERNMENT",
+      "url": "https://www.rbi.org.in/",
+      "reliability_tier": "PRIMARY"
+    },
+    {
+      "title": "United Nations Charter & Member States",
+      "publisher": "United Nations",
+      "source_type": "INTERNATIONAL_ORG",
+      "url": "https://www.un.org/en/about-us",
+      "reliability_tier": "PRIMARY"
+    },
+    {
+      "title": "UNESCO World Heritage & Culture Portal",
+      "publisher": "UNESCO",
+      "source_type": "INTERNATIONAL_ORG",
+      "url": "https://whc.unesco.org/",
+      "reliability_tier": "PRIMARY"
+    },
+    {
+      "title": "Nobel Prize Official Fact Archive",
+      "publisher": "The Nobel Foundation",
+      "source_type": "ACADEMIC",
+      "url": "https://www.nobelprize.org/",
+      "reliability_tier": "PRIMARY"
+    },
+    {
+      "title": "Election Commission of India Constitutional Mandate",
+      "publisher": "Election Commission of India",
+      "source_type": "GOVERNMENT",
+      "url": "https://www.eci.gov.in/",
+      "reliability_tier": "PRIMARY"
+    }
+  ],
+  "subcategories": [
+    { "category_slug": "world-history", "name": "Modern Revolutions & Treaties", "slug": "modern-revolutions-treaties", "display_order": 1 },
+    { "category_slug": "world-geography", "name": "Oceans, Straits & Mountains", "slug": "oceans-straits-mountains", "display_order": 1 },
+    { "category_slug": "environment-and-ecology", "name": "Biodiversity & Conservation", "slug": "biodiversity-conservation", "display_order": 1 },
+    { "category_slug": "sports", "name": "Olympic & Commonwealth Games", "slug": "olympic-commonwealth-games", "display_order": 1 },
+    { "category_slug": "awards-and-honours", "name": "Indian Civilian & Nobel Awards", "slug": "indian-civilian-nobel-awards", "display_order": 1 },
+    { "category_slug": "books-and-authors", "name": "Indian & World Literary Classics", "slug": "indian-world-literary-classics", "display_order": 1 },
+    { "category_slug": "important-personalities", "name": "Scientists & Social Reformers", "slug": "scientists-social-reformers", "display_order": 1 },
+    { "category_slug": "economy", "name": "Monetary Policy & Banking", "slug": "monetary-policy-banking", "display_order": 1 },
+    { "category_slug": "international-organizations", "name": "UN Agencies & Global Summits", "slug": "un-agencies-global-summits", "display_order": 1 },
+    { "category_slug": "art-and-culture", "name": "Classical Dances & UNESCO Heritage", "slug": "classical-dances-unesco-heritage", "display_order": 1 }
+  ],
+  "topics": [
+    { "subcategory_slug": "modern-revolutions-treaties", "name": "Industrial Revolution & Global Trade", "slug": "industrial-revolution-global-trade", "summary": "Key technological and economic shifts from the 18th century onward." },
+    { "subcategory_slug": "oceans-straits-mountains", "name": "Major Mountain Ranges & Ocean Trenches", "slug": "major-mountain-ranges-ocean-trenches", "summary": "Global physical geography landmarks across continents and oceans." },
+    { "subcategory_slug": "biodiversity-conservation", "name": "Biosphere Reserves & Ramsar Wetlands", "slug": "biosphere-reserves-ramsar-wetlands", "summary": "Protected ecosystems and international conservation conventions." },
+    { "subcategory_slug": "olympic-commonwealth-games", "name": "India at the Olympic Games", "slug": "india-at-olympic-games", "summary": "Historic Indian medalists and Olympic milestones." },
+    { "subcategory_slug": "indian-civilian-nobel-awards", "name": "Bharat Ratna & Nobel Laureates", "slug": "bharat-ratna-nobel-laureates", "summary": "India's highest civilian honour and global Nobel Prize milestones." },
+    { "subcategory_slug": "indian-world-literary-classics", "name": "Foundational Indian Literature", "slug": "foundational-indian-literature", "summary": "Notable works by Rabindranath Tagore, R.K. Narayan, and classical authors." },
+    { "subcategory_slug": "scientists-social-reformers", "name": "Pioneers of Indian Science", "slug": "pioneers-of-indian-science", "summary": "Contributions of C.V. Raman, Homi Bhabha, and Vikram Sarabhai." },
+    { "subcategory_slug": "monetary-policy-banking", "name": "Reserve Bank of India & Policy Rates", "slug": "rbi-policy-rates", "summary": "Repo rate, reverse repo, CRR, and inflation targeting framework." },
+    { "subcategory_slug": "un-agencies-global-summits", "name": "Principal Organs of the United Nations", "slug": "principal-organs-un", "summary": "Structure and mandates of the six principal organs of the UN." },
+    { "subcategory_slug": "classical-dances-unesco-heritage", "name": "Classical Dance Forms of India", "slug": "classical-dance-forms-india", "summary": "Recognized classical traditions and their regions of origin." }
+  ],
+  "articles": [
+    {
+      "title": "Six Principal Organs of the United Nations Explained",
+      "slug": "six-principal-organs-united-nations-explained",
+      "category_slug": "international-organizations",
+      "topic_slug": "principal-organs-un",
+      "summary": "An overview of the General Assembly, Security Council, ECOSOC, ICJ, Secretariat, and Trusteeship Council under the 1945 UN Charter.",
+      "content_markdown": "## Overview\n\nEstablished in 1945 after World War II, the **United Nations (UN)** operates through six principal organs defined in Chapter III of the UN Charter.\n\n### 1. General Assembly (UNGA)\nAll 193 Member States hold equal representation (one vote each) in the General Assembly, which debates global policy, approves the UN budget, and elects non-permanent members of the Security Council.\n\n### 2. Security Council (UNSC)\nResponsible for international peace and security, the UNSC comprises **15 members**: 5 permanent members with veto power (China, France, Russia, the United Kingdom, and the United States) and 10 non-permanent members elected for two-year terms.\n\n### 3. Economic and Social Council (ECOSOC)\nCoordinates economic, social, and environmental work across UN specialized agencies.\n\n### 4. International Court of Justice (ICJ)\nLocated in **The Hague, Netherlands**, the ICJ is the only principal organ situated outside New York.\n\n### 5. UN Secretariat & 6. Trusteeship Council\nThe Secretariat carries out day-to-day administrative work under the Secretary-General, while the Trusteeship Council suspended operations in 1994 after Palau attained independence.",
+      "sources": ["United Nations Charter & Member States"]
+    },
+    {
+      "title": "How the Reserve Bank of India Uses Repo Rate and CRR",
+      "slug": "how-rbi-uses-repo-rate-and-crr",
+      "category_slug": "economy",
+      "topic_slug": "rbi-policy-rates",
+      "summary": "Understand the Monetary Policy Committee's key liquidity instruments: Repo Rate, Standing Deposit Facility, and Cash Reserve Ratio.",
+      "content_markdown": "## Monetary Policy in India\n\nEstablished in **1935** under the RBI Act, 1934 and nationalized in **1949**, the **Reserve Bank of India (RBI)** manages price stability and liquidity.\n\n### Repo Rate\nThe **Repo Rate** is the interest rate at which the RBI lends short-term funds to commercial banks against government securities. Raising the repo rate makes borrowing costlier and helps curb inflation.\n\n### Cash Reserve Ratio (CRR)\n**CRR** is the minimum percentage of a bank's Net Demand and Time Liabilities (NDTL) that must be held as cash reserves with the RBI. Unlike SLR, banks earn no interest on CRR balances.\n\n### Monetary Policy Committee (MPC)\nConstituted under Section 45ZB of the amended RBI Act, the six-member MPC sets the policy repo rate to maintain CPI inflation within the **4% ± 2%** target band.",
+      "sources": ["Reserve Bank of India Reference Archive"]
+    },
+    {
+      "title": "Eight Classical Dance Forms Recognized in India",
+      "slug": "eight-classical-dance-forms-india",
+      "category_slug": "art-and-culture",
+      "topic_slug": "classical-dance-forms-india",
+      "summary": "A concise state-by-state guide to the classical dance traditions recognized by the Sangeet Natak Akademi.",
+      "content_markdown": "## Classical Dance Heritage\n\nRooted in the **Natyashastra** of Bharata Muni and the **Abhinaya Darpana**, India's Sangeet Natak Akademi recognizes eight classical dance forms:\n\n1. **Bharatanatyam** — Tamil Nadu\n2. **Kathak** — Northern India (Uttar Pradesh)\n3. **Kathakali** — Kerala\n4. **Mohiniyattam** — Kerala\n5. **Kuchipudi** — Andhra Pradesh\n6. **Odissi** — Odisha\n7. **Manipuri** — Manipur\n8. **Sattriya** — Assam (introduced by Srimanta Sankardev in the 15th century)\n\nEach tradition blends *nritta* (pure rhythm), *nritya* (expressive storytelling), and *natya* (dramatic elements).",
+      "sources": ["UNESCO World Heritage & Culture Portal", "NCERT Science & Social Science Textbooks"]
+    },
+    {
+      "title": "Ramsar Convention and Wetland Conservation in India",
+      "slug": "ramsar-convention-wetland-conservation-india",
+      "category_slug": "environment-and-ecology",
+      "topic_slug": "biosphere-reserves-ramsar-wetlands",
+      "summary": "Learn how the 1971 Ramsar treaty protects wetlands of international importance, including Chilika Lake and Keoladeo National Park.",
+      "content_markdown": "## What is the Ramsar Convention?\n\nAdopted on **2 February 1971** in Ramsar, Iran, the Ramsar Convention is an intergovernmental treaty dedicated to the conservation and wise use of wetlands. World Wetlands Day is observed annually on 2 February.\n\n### India's Participation\nIndia acceded to the convention in **1982**. **Chilika Lake** (Odisha) and **Keoladeo National Park** (Rajasthan) were India's first two Ramsar Sites.\n\n### Why Wetlands Matter\nWetlands act as natural flood buffers, recharge groundwater aquifers, filter pollutants, and support migratory bird flyways.",
+      "sources": ["NCERT Science & Social Science Textbooks", "UNESCO World Heritage & Culture Portal"]
+    },
+    {
+      "title": "Directive Principles of State Policy (Part IV) vs Fundamental Rights",
+      "slug": "directive-principles-vs-fundamental-rights",
+      "category_slug": "indian-constitution-and-polity",
+      "summary": "Compare Articles 12–35 and Articles 36–51 of the Indian Constitution, including enforceability and landmark amendments.",
+      "content_markdown": "## Constitutional Balance\n\nWhile **Part III (Articles 12–35)** guarantees enforceable **Fundamental Rights**, **Part IV (Articles 36–51)** lays down **Directive Principles of State Policy (DPSP)** inspired by the Irish Constitution.\n\n### Key Differences\n- **Justiciability:** Fundamental Rights are enforceable by courts under Articles 32 and 226; DPSPs are non-justiciable (Article 37) yet fundamental in the governance of the country.\n- **Objective:** Fundamental Rights establish political democracy, whereas DPSPs aim at social and economic democracy.\n\n### Notable DPSP Articles\n- **Article 40:** Organization of village panchayats.\n- **Article 44:** Uniform Civil Code.\n- **Article 48A:** Protection and improvement of environment (added by the 42nd Amendment, 1976).",
+      "sources": ["Constitution of India (Bare Act)"]
+    },
+    {
+      "title": "ISRO's Polar and Geosynchronous Launch Vehicles: PSLV, GSLV, and LVM3",
+      "slug": "isro-launch-vehicles-pslv-gslv-lvm3",
+      "category_slug": "space-and-astronomy",
+      "summary": "A technical comparison of ISRO's workhorse rockets that powered Chandrayaan-1, Mangalyaan, and Chandrayaan-3.",
+      "content_markdown": "## India's Space Transportation Fleet\n\nISRO operates multiple launch vehicle families tailored to distinct orbital altitudes and payload masses:\n\n### PSLV (Polar Satellite Launch Vehicle)\nKnown as the **workhorse of ISRO**, PSLV is a four-stage rocket alternating solid and liquid stages. It launched **Chandrayaan-1 (2008)** and **Mars Orbiter Mission / Mangalyaan (2013)**.\n\n### GSLV (Geosynchronous Satellite Launch Vehicle)\nFeatures an indigenous cryogenic upper stage to place communication satellites into Geosynchronous Transfer Orbit (GTO).\n\n### LVM3 (Launch Vehicle Mark-3)\nIndia's heavy-lift three-stage vehicle, powered by two S200 solid boosters, an L110 liquid core, and a C25 cryogenic upper stage. LVM3 successfully launched **Chandrayaan-3** in July 2023.",
+      "sources": ["ISRO Missions & Spacecraft Archive"]
+    }
+  ],
+  "facts": [
+    {
+      "title": "First Asian Nobel Laureate",
+      "content": "Rabindranath Tagore became the first non-European and first Asian to win the Nobel Prize in Literature in 1913 for his collection of poems, Gitanjali.",
+      "category_slug": "awards-and-honours",
+      "topic_slug": "bharat-ratna-nobel-laureates",
+      "fact_type": "INDIAN",
+      "source": "Nobel Prize Official Fact Archive"
+    },
+    {
+      "title": "Mariana Trench Depth",
+      "content": "The Challenger Deep in the Mariana Trench of the western Pacific Ocean is the deepest known point in Earth's seabed, reaching nearly 11,000 meters below sea level.",
+      "category_slug": "world-geography",
+      "topic_slug": "major-mountain-ranges-ocean-trenches",
+      "fact_type": "WORLD",
+      "source": "NCERT Science & Social Science Textbooks"
+    },
+    {
+      "title": "C.V. Raman and National Science Day",
+      "content": "India celebrates National Science Day on 28 February every year to commemorate C.V. Raman's announcement of the Raman Effect in 1928, which earned him the 1930 Nobel Prize in Physics.",
+      "category_slug": "science-and-technology",
+      "topic_slug": "pioneers-of-indian-science",
+      "fact_type": "SCIENTIFIC",
+      "source": "Nobel Prize Official Fact Archive"
+    },
+    {
+      "title": "India's First Individual Olympic Gold",
+      "content": "Shooter Abhinav Bindra won India's first-ever individual Olympic gold medal in the men's 10m air rifle event at the 2008 Beijing Olympic Games.",
+      "category_slug": "sports",
+      "topic_slug": "india-at-olympic-games",
+      "fact_type": "INDIAN",
+      "source": "NCERT Science & Social Science Textbooks"
+    },
+    {
+      "title": "International Court of Justice Seat",
+      "content": "Among the six principal organs of the United Nations, the International Court of Justice (ICJ) is the only one not headquartered in New York; it sits at the Peace Palace in The Hague.",
+      "category_slug": "international-organizations",
+      "topic_slug": "principal-organs-un",
+      "fact_type": "WORLD",
+      "source": "United Nations Charter & Member States"
+    },
+    {
+      "title": "Constitution Day of India",
+      "content": "The Constituent Assembly of India adopted the Constitution on 26 November 1949, celebrated annually as Samvidhan Divas (Constitution Day), before it came into force on 26 January 1950.",
+      "category_slug": "indian-constitution-and-polity",
+      "fact_type": "INDIAN",
+      "source": "Constitution of India (Bare Act)"
+    },
+    {
+      "title": "Voting Age Lowered by 61st Amendment",
+      "content": "The 61st Constitutional Amendment Act of 1988 lowered the voting age for Lok Sabha and State Legislative Assembly elections in India from 21 years to 18 years.",
+      "category_slug": "indian-constitution-and-polity",
+      "fact_type": "INDIAN",
+      "source": "Election Commission of India Constitutional Mandate"
+    },
+    {
+      "title": "First Satellite Launched by India",
+      "content": "Aryabhata, India's first satellite named after the 5th-century astronomer-mathematician, was launched on 19 April 1975 using a Soviet Kosmos-3M rocket.",
+      "category_slug": "space-and-astronomy",
+      "fact_type": "SCIENTIFIC",
+      "source": "ISRO Missions & Spacecraft Archive"
+    },
+    {
+      "title": "World's Only Floating National Park",
+      "content": "Keibul Lamjao National Park on Loktak Lake in Manipur is the world's only floating national park and the last natural habitat of the endangered Sangai (brow-antlered deer).",
+      "category_slug": "environment-and-ecology",
+      "topic_slug": "biosphere-reserves-ramsar-wetlands",
+      "fact_type": "INDIAN",
+      "source": "NCERT Science & Social Science Textbooks"
+    },
+    {
+      "title": "RBI Nationalization Year",
+      "content": "Although the Reserve Bank of India commenced operations on 1 April 1935 as a privately owned central bank, it was nationalized by the Government of India on 1 January 1949.",
+      "category_slug": "economy",
+      "topic_slug": "rbi-policy-rates",
+      "fact_type": "INDIAN",
+      "source": "Reserve Bank of India Reference Archive"
+    }
+  ],
+  "questions": [
+    {
+      "question_text": "Which Article of the Indian Constitution provides for the Election Commission of India?",
+      "category_slug": "indian-constitution-and-polity",
+      "difficulty": "MEDIUM",
+      "explanation": "Article 324 vests the superintendence, direction, and control of elections to Parliament, State Legislatures, and the offices of President and Vice-President in the Election Commission.",
+      "source": "Election Commission of India Constitutional Mandate",
+      "options": [
+        { "option_text": "Article 280", "is_correct": false },
+        { "option_text": "Article 324", "is_correct": true },
+        { "option_text": "Article 352", "is_correct": false },
+        { "option_text": "Article 368", "is_correct": false }
+      ]
+    },
+    {
+      "question_text": "Which Constitutional Amendment lowered the voting age in India from 21 to 18 years?",
+      "category_slug": "indian-constitution-and-polity",
+      "difficulty": "EASY",
+      "explanation": "The 61st Amendment Act, 1988 amended Article 326 to lower the voting age from 21 to 18 years.",
+      "source": "Constitution of India (Bare Act)",
+      "options": [
+        { "option_text": "42nd Amendment Act", "is_correct": false },
+        { "option_text": "44th Amendment Act", "is_correct": false },
+        { "option_text": "61st Amendment Act", "is_correct": true },
+        { "option_text": "73rd Amendment Act", "is_correct": false }
+      ]
+    },
+    {
+      "question_text": "Where is the International Court of Justice (ICJ) headquartered?",
+      "category_slug": "international-organizations",
+      "topic_slug": "principal-organs-un",
+      "difficulty": "EASY",
+      "explanation": "The ICJ sits at the Peace Palace in The Hague, Netherlands.",
+      "source": "United Nations Charter & Member States",
+      "options": [
+        { "option_text": "Geneva, Switzerland", "is_correct": false },
+        { "option_text": "New York, USA", "is_correct": false },
+        { "option_text": "The Hague, Netherlands", "is_correct": true },
+        { "option_text": "Vienna, Austria", "is_correct": false }
+      ]
+    },
+    {
+      "question_text": "How many permanent members sit on the United Nations Security Council?",
+      "category_slug": "international-organizations",
+      "topic_slug": "principal-organs-un",
+      "difficulty": "EASY",
+      "explanation": "The UNSC has 5 permanent members (China, France, Russia, UK, USA) and 10 elected non-permanent members.",
+      "source": "United Nations Charter & Member States",
+      "options": [
+        { "option_text": "5", "is_correct": true },
+        { "option_text": "10", "is_correct": false },
+        { "option_text": "15", "is_correct": false },
+        { "option_text": "7", "is_correct": false }
+      ]
+    },
+    {
+      "question_text": "Which launch vehicle was used by ISRO for the Chandrayaan-3 mission?",
+      "category_slug": "space-and-astronomy",
+      "difficulty": "EASY",
+      "explanation": "Chandrayaan-3 was launched on 14 July 2023 aboard LVM3-M4 from Satish Dhawan Space Centre, Sriharikota.",
+      "source": "ISRO Missions & Spacecraft Archive",
+      "options": [
+        { "option_text": "PSLV-XL", "is_correct": false },
+        { "option_text": "LVM3-M4", "is_correct": true },
+        { "option_text": "SSLV-D2", "is_correct": false },
+        { "option_text": "SLV-3", "is_correct": false }
+      ]
+    },
+    {
+      "question_text": "What was the name of India's first artificial satellite launched in 1975?",
+      "category_slug": "space-and-astronomy",
+      "difficulty": "EASY",
+      "explanation": "Aryabhata was India's first satellite, launched on 19 April 1975.",
+      "source": "ISRO Missions & Spacecraft Archive",
+      "options": [
+        { "option_text": "Bhaskara-I", "is_correct": false },
+        { "option_text": "Rohini", "is_correct": false },
+        { "option_text": "Aryabhata", "is_correct": true },
+        { "option_text": "APPLE", "is_correct": false }
+      ]
+    },
+    {
+      "question_text": "Which rate represents the interest rate at which the RBI lends short-term funds to commercial banks against government securities?",
+      "category_slug": "economy",
+      "topic_slug": "rbi-policy-rates",
+      "difficulty": "EASY",
+      "explanation": "The Repo Rate is the policy rate at which commercial banks borrow overnight/short-term liquidity from the RBI.",
+      "source": "Reserve Bank of India Reference Archive",
+      "options": [
+        { "option_text": "Cash Reserve Ratio (CRR)", "is_correct": false },
+        { "option_text": "Repo Rate", "is_correct": true },
+        { "option_text": "Statutory Liquidity Ratio (SLR)", "is_correct": false },
+        { "option_text": "Call Money Rate", "is_correct": false }
+      ]
+    },
+    {
+      "question_text": "In which year was the Reserve Bank of India nationalized?",
+      "category_slug": "economy",
+      "topic_slug": "rbi-policy-rates",
+      "difficulty": "MEDIUM",
+      "explanation": "The RBI was established in 1935 and nationalized on 1 January 1949.",
+      "source": "Reserve Bank of India Reference Archive",
+      "options": [
+        { "option_text": "1935", "is_correct": false },
+        { "option_text": "1947", "is_correct": false },
+        { "option_text": "1949", "is_correct": true },
+        { "option_text": "1969", "is_correct": false }
+      ]
+    },
+    {
+      "question_text": "Sattriya classical dance form originated in which Indian state?",
+      "category_slug": "art-and-culture",
+      "topic_slug": "classical-dance-forms-india",
+      "difficulty": "MEDIUM",
+      "explanation": "Sattriya originated in the Vaishnava monasteries (Sattras) of Assam, pioneered by Srimanta Sankardev.",
+      "source": "UNESCO World Heritage & Culture Portal",
+      "options": [
+        { "option_text": "Manipur", "is_correct": false },
+        { "option_text": "Odisha", "is_correct": false },
+        { "option_text": "Assam", "is_correct": true },
+        { "option_text": "Kerala", "is_correct": false }
+      ]
+    },
+    {
+      "question_text": "Which two sites were designated as India's first Ramsar Wetlands in 1981–1982?",
+      "category_slug": "environment-and-ecology",
+      "topic_slug": "biosphere-reserves-ramsar-wetlands",
+      "difficulty": "HARD",
+      "explanation": "Chilika Lake (Odisha) and Keoladeo National Park (Rajasthan) were India's first two Ramsar Sites.",
+      "source": "NCERT Science & Social Science Textbooks",
+      "options": [
+        { "option_text": "Loktak Lake and Wular Lake", "is_correct": false },
+        { "option_text": "Chilika Lake and Keoladeo National Park", "is_correct": true },
+        { "option_text": "Sundarbans and Vembanad Lake", "is_correct": false },
+        { "option_text": "Sambhar Lake and Pulicat Lake", "is_correct": false }
+      ]
+    },
+    {
+      "question_text": "Who became the first Asian to win a Nobel Prize in 1913?",
+      "category_slug": "awards-and-honours",
+      "topic_slug": "bharat-ratna-nobel-laureates",
+      "difficulty": "EASY",
+      "explanation": "Rabindranath Tagore won the 1913 Nobel Prize in Literature for Gitanjali.",
+      "source": "Nobel Prize Official Fact Archive",
+      "options": [
+        { "option_text": "C.V. Raman", "is_correct": false },
+        { "option_text": "Rabindranath Tagore", "is_correct": true },
+        { "option_text": "Amartya Sen", "is_correct": false },
+        { "option_text": "Har Gobind Khorana", "is_correct": false }
+      ]
+    },
+    {
+      "question_text": "Who won India's first individual Olympic gold medal at the 2008 Beijing Olympics?",
+      "category_slug": "sports",
+      "topic_slug": "india-at-olympic-games",
+      "difficulty": "EASY",
+      "explanation": "Abhinav Bindra won gold in the men's 10m air rifle shooting event in 2008.",
+      "source": "NCERT Science & Social Science Textbooks",
+      "options": [
+        { "option_text": "Rajyavardhan Singh Rathore", "is_correct": false },
+        { "option_text": "Abhinav Bindra", "is_correct": true },
+        { "option_text": "Sushil Kumar", "is_correct": false },
+        { "option_text": "Neeraj Chopra", "is_correct": false }
+      ]
+    },
+    {
+      "question_text": "Which ocean contains the Mariana Trench, the deepest oceanic trench on Earth?",
+      "category_slug": "world-geography",
+      "topic_slug": "major-mountain-ranges-ocean-trenches",
+      "difficulty": "EASY",
+      "explanation": "The Mariana Trench is located in the western Pacific Ocean.",
+      "source": "NCERT Science & Social Science Textbooks",
+      "options": [
+        { "option_text": "Atlantic Ocean", "is_correct": false },
+        { "option_text": "Indian Ocean", "is_correct": false },
+        { "option_text": "Pacific Ocean", "is_correct": true },
+        { "option_text": "Southern Ocean", "is_correct": false }
+      ]
+    },
+    {
+      "question_text": "National Science Day in India is celebrated on 28 February to mark which discovery?",
+      "category_slug": "science-and-technology",
+      "topic_slug": "pioneers-of-indian-science",
+      "difficulty": "MEDIUM",
+      "explanation": "Sir C.V. Raman announced the discovery of the Raman Effect on 28 February 1928.",
+      "source": "Nobel Prize Official Fact Archive",
+      "options": [
+        { "option_text": "Launch of Aryabhata", "is_correct": false },
+        { "option_text": "Discovery of the Raman Effect", "is_correct": true },
+        { "option_text": "Establishment of TIFR", "is_correct": false },
+        { "option_text": "Discovery of Boson statistics", "is_correct": false }
+      ]
+    },
+    {
+      "question_text": "Who authored the famous collection of short stories 'Malgudi Days'?",
+      "category_slug": "books-and-authors",
+      "topic_slug": "foundational-indian-literature",
+      "difficulty": "EASY",
+      "explanation": "R.K. Narayan created the fictional South Indian town of Malgudi in Malgudi Days (1943).",
+      "source": "NCERT Science & Social Science Textbooks",
+      "options": [
+        { "option_text": "Mulk Raj Anand", "is_correct": false },
+        { "option_text": "R.K. Narayan", "is_correct": true },
+        { "option_text": "Raja Rao", "is_correct": false },
+        { "option_text": "Ruskin Bond", "is_correct": false }
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "title": "Indian Polity & Elections Drill",
+      "slug": "indian-polity-elections-drill",
+      "category_slug": "indian-constitution-and-polity",
+      "description": "Test your knowledge of Election Commission provisions and key Constitutional Amendments.",
+      "quiz_type": "CATEGORY",
+      "difficulty": "EASY",
+      "is_timed": true,
+      "time_limit_seconds": 180,
+      "question_texts": [
+        "Which Article of the Indian Constitution provides for the Election Commission of India?",
+        "Which Constitutional Amendment lowered the voting age in India from 21 to 18 years?"
+      ]
+    },
+    {
+      "title": "UN Organs & Global Institutions",
+      "slug": "un-organs-global-institutions",
+      "category_slug": "international-organizations",
+      "description": "Core GK drill on the United Nations Charter, UNSC, and ICJ.",
+      "quiz_type": "CATEGORY",
+      "difficulty": "EASY",
+      "is_timed": false,
+      "question_texts": [
+        "Where is the International Court of Justice (ICJ) headquartered?",
+        "How many permanent members sit on the United Nations Security Council?"
+      ]
+    },
+    {
+      "title": "ISRO Milestones & Indian Economy Mix",
+      "slug": "isro-milestones-indian-economy-mix",
+      "category_slug": "space-and-astronomy",
+      "description": "Mixed drill spanning ISRO launch vehicles and RBI monetary policy instruments.",
+      "quiz_type": "STANDARD",
+      "difficulty": "MIXED",
+      "is_timed": true,
+      "time_limit_seconds": 240,
+      "question_texts": [
+        "Which launch vehicle was used by ISRO for the Chandrayaan-3 mission?",
+        "What was the name of India's first artificial satellite launched in 1975?",
+        "Which rate represents the interest rate at which the RBI lends short-term funds to commercial banks against government securities?",
+        "In which year was the Reserve Bank of India nationalized?"
+      ]
+    }
+  ],
+  "current_affairs": [
+    {
+      "headline": "Chandrayaan-3 Lunar South Pole Soft Landing Milestone",
+      "slug": "chandrayaan-3-lunar-south-pole-milestone",
+      "category_slug": "space-and-astronomy",
+      "section": "SCIENCE_TECH",
+      "published_date": "2023-08-23",
+      "summary": "India became the first nation to achieve a controlled soft landing near the Moon's south polar region with Vikram lander and Pragyan rover.",
+      "content_markdown": "## Mission Overview\n\nOn **23 August 2023**, ISRO's **Chandrayaan-3** Vikram lander touched down near the lunar south pole at *Shiv Shakti Point*, making India the fourth country to soft-land on the Moon and the first near its south polar region.\n\n### National Space Day\nIndia subsequently designated **23 August** as **National Space Day**.",
+      "sources": ["ISRO Missions & Spacecraft Archive"]
+    },
+    {
+      "headline": "Digital Personal Data Protection Act Enacted by Parliament",
+      "slug": "dpdp-act-enacted-india",
+      "category_slug": "indian-constitution-and-polity",
+      "section": "NATIONAL",
+      "published_date": "2023-08-11",
+      "summary": "The Digital Personal Data Protection Act, 2023 established a consent-based legal framework for processing digital personal data in India.",
+      "content_markdown": "## Key Provisions\n\nEnacted in August 2023, the **DPDP Act** establishes rights for Data Principals and obligations for Data Fiduciaries, backed by the **Data Protection Board of India**.\n\n### Core Principles\n- Explicit, itemized consent before processing personal data.\n- Right to correction, erasure, and grievance redressal.",
+      "scheme_metadata": {
+        "legislation": "Digital Personal Data Protection Act, 2023",
+        "ministry": "Ministry of Electronics and Information Technology (MeitY)",
+        "focus": "Data Privacy and Consent Governance"
+      },
+      "sources": ["Constitution of India (Bare Act)"]
+    }
+  ]
+}
