@@ -4,16 +4,20 @@ import { Footer } from '../components/layout/Footer'
 import { GkAmbientBackdrop } from '../components/layout/GkAmbientBackdrop'
 import { PublicNavbar } from '../components/navigation/PublicNavbar'
 import { ROUTES } from '../config/navigation'
+import { useTheme } from '../hooks'
 
 export function PublicLayout({ children }) {
   const { pathname } = useLocation()
+  const { isDark } = useTheme()
   const isFullBleedLanding = pathname === ROUTES.HOME
 
   return (
     <div
       className={
         isFullBleedLanding
-          ? 'relative min-h-screen bg-[#05070b] text-[var(--ks-text)]'
+          ? isDark
+            ? 'relative min-h-screen bg-[#080a0d] text-[var(--ks-text)]'
+            : 'relative min-h-screen bg-[#dff3ea] text-[var(--ks-text)]'
           : 'ks-ambient-canvas relative min-h-screen text-[var(--ks-text)]'
       }
     >

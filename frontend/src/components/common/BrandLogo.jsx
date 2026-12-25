@@ -27,7 +27,7 @@ export function BrandLogo({ showTagline = false, compact = false, inverted = fal
       <span className="leading-tight">
         <span
           className={cn(
-            'font-heading block text-base font-bold tracking-tight',
+            'font-heading block text-lg font-bold tracking-tight',
             inverted ? 'text-[#f2f0e9]' : 'text-[var(--ks-text)]',
           )}
         >
