@@ -1,10 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Bookmark } from 'lucide-react'
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { ROUTES } from '../../config/navigation'
 import { QUERY_KEYS } from '../../config/queryKeys'
-import { useAuth, useToast } from '../../hooks'
+import { useToast } from '../../hooks'
 import { dashboardService } from '../../services/dashboardService'
 import { cn } from '../../utils/cn'
 
@@ -15,9 +13,7 @@ export function BookmarkButton({
   className = '',
 }) {
   const [bookmarked, setBookmarked] = useState(Boolean(initialBookmarked))
-  const { isAuthenticated } = useAuth()
   const { addToast } = useToast()
-  const navigate = useNavigate()
   const queryClient = useQueryClient()
 
   const mutation = useMutation({
@@ -44,15 +40,6 @@ export function BookmarkButton({
   const handleClick = (event) => {
     event.preventDefault()
     event.stopPropagation()
-    if (!isAuthenticated) {
-      addToast({
-        variant: 'info',
-        title: 'Sign in to save bookmarks',
-        message: 'Create a free student account to keep revision lists.',
-      })
-      navigate(ROUTES.LOGIN)
-      return
-    }
     mutation.mutate()
   }
 

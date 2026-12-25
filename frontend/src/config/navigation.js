@@ -1,8 +1,10 @@
 /**
- * Centralized route paths and navigation configuration for KnowSphere (Phases 5–10).
+ * Centralized route paths and navigation configuration for KnowSphere (Frontend-Only Edition).
+ * All learning routes and the dashboard are publicly accessible with zero authentication.
  */
 export const ROUTES = {
   HOME: '/',
+  DASHBOARD: '/dashboard',
   ABOUT: '/about',
   EDITORIAL_POLICY: '/editorial-policy',
   SOURCES: '/sources',
@@ -21,44 +23,32 @@ export const ROUTES = {
   CURRENT_AFFAIR_DETAIL: '/current-affairs/:slug',
   CURRENT_AFFAIRS_MONTHLY: '/current-affairs/monthly/:yearMonth',
   SEARCH: '/search',
-  LOGIN: '/login',
-  REGISTER: '/register',
-  FORGOT_PASSWORD: '/forgot-password',
-  RESET_PASSWORD: '/reset-password',
-  DASHBOARD: '/dashboard',
   BOOKMARKS: '/bookmarks',
   QUIZ_HISTORY: '/history',
   PROFILE: '/profile',
-  ADMIN: '/admin',
   DESIGN_SYSTEM: '/design-system',
 }
 
 export const PUBLIC_NAV_ITEMS = [
   { label: 'Home', to: ROUTES.HOME, end: true },
+  { label: 'Dashboard', to: ROUTES.DASHBOARD },
   { label: 'Categories', to: ROUTES.CATEGORIES },
-  { label: 'Articles', to: ROUTES.ARTICLES },
-  { label: 'Quizzes', to: ROUTES.QUIZZES },
   { label: 'Current Affairs', to: ROUTES.CURRENT_AFFAIRS },
+  { label: 'Quizzes', to: ROUTES.QUIZZES },
+  { label: 'Articles', to: ROUTES.ARTICLES },
+  { label: 'About', to: ROUTES.ABOUT },
 ]
 
 export const STUDENT_NAV_ITEMS = [
   { label: 'Overview', to: ROUTES.DASHBOARD, icon: 'LayoutDashboard' },
   { label: 'Bookmarks', to: ROUTES.BOOKMARKS, icon: 'Bookmark' },
   { label: 'Quiz History', to: ROUTES.QUIZ_HISTORY, icon: 'History' },
-  { label: 'Profile', to: ROUTES.PROFILE, icon: 'User' },
+  { label: 'Preferences', to: ROUTES.PROFILE, icon: 'User' },
   { label: 'Quizzes', to: ROUTES.QUIZZES, icon: 'ClipboardCheck' },
 ]
 
-export const ADMIN_NAV_ITEMS = [
-  { label: 'Overview', to: ROUTES.ADMIN, icon: 'Shield' },
-  { label: 'Categories', to: ROUTES.CATEGORIES, icon: 'FolderTree' },
-  { label: 'Articles', to: ROUTES.ARTICLES, icon: 'FileText' },
-  { label: 'Quizzes', to: ROUTES.QUIZZES, icon: 'HelpCircle' },
-  { label: 'Current Affairs', to: ROUTES.CURRENT_AFFAIRS, icon: 'Newspaper' },
-]
+export const ADMIN_NAV_ITEMS = []
 
 export const USER_ROLES = {
   STUDENT: 'STUDENT',
-  EDITOR: 'EDITOR',
-  ADMIN: 'ADMIN',
 }

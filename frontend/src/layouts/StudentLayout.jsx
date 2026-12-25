@@ -4,10 +4,9 @@ import { Avatar } from '../components/common/Avatar'
 import { BrandLogo } from '../components/common/BrandLogo'
 import { ToastViewport } from '../components/feedback/Toast'
 import { GkAmbientBackdrop } from '../components/layout/GkAmbientBackdrop'
-import { NotificationBell } from '../components/navigation/NotificationBell'
 import { ThemeToggle } from '../components/navigation/ThemeToggle'
 import { ROUTES, STUDENT_NAV_ITEMS } from '../config/navigation'
-import { useAuth } from '../hooks'
+import { localStore } from '../data/localStore'
 import { cn } from '../utils/cn'
 
 const ICON_MAP = {
@@ -19,7 +18,7 @@ const ICON_MAP = {
 }
 
 export function StudentLayout({ children }) {
-  const { user } = useAuth()
+  const profile = localStore.getProfile()
 
   return (
     <div className="ks-ambient-canvas relative min-h-screen text-[var(--ks-text)]">
@@ -32,14 +31,13 @@ export function StudentLayout({ children }) {
           </Link>
           <div className="flex items-center gap-2">
             <ThemeToggle compact />
-            <NotificationBell />
             <Link
               to={ROUTES.DASHBOARD}
               className="inline-flex items-center gap-2 rounded-full pl-1 pr-2.5 py-1 hover:bg-secondary/12"
             >
-              <Avatar name={user?.full_name || 'Student'} size="sm" />
+              <Avatar name={profile.full_name || 'Learner'} size="sm" />
               <span className="hidden text-xs font-semibold sm:inline">
-                {user?.full_name || 'Student Preview'}
+                {profile.full_name || 'KnowSphere Learner'}
               </span>
             </Link>
           </div>

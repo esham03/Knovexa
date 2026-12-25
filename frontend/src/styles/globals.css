@@ -310,6 +310,40 @@
   }
 }
 
+@keyframes ks-student-breathe {
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+  }
+
+  50% {
+    transform: scale(1.014) translateY(-4px);
+  }
+}
+
+@keyframes ks-book-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+.ks-student-breathe {
+  animation: ks-student-breathe 6.2s var(--ease-standard) infinite;
+  will-change: transform;
+}
+
+.ks-book-glow-pulse {
+  animation: ks-book-glow-pulse 4.4s var(--ease-standard) infinite;
+  will-change: transform, opacity;
+}
+
 /* Lighter blur on mobile / touch devices to keep 60fps performance */
 @media (max-width: 767px) {
 
@@ -332,7 +366,9 @@
   .ks-float-delayed,
   .ks-orbit-spin,
   .ks-orbit-spin-reverse,
-  .ks-shimmer {
+  .ks-shimmer,
+  .ks-student-breathe,
+  .ks-book-glow-pulse {
     animation: none !important;
   }
 

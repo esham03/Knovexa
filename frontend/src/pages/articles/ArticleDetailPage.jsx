@@ -14,12 +14,12 @@ import { GlassCard } from '../../components/glass/GlassCard'
 import { PageHeader } from '../../components/layout/PageHeader'
 import { ROUTES } from '../../config/navigation'
 import { QUERY_KEYS } from '../../config/queryKeys'
-import { useAuth, useToast } from '../../hooks'
+import { useToast } from '../../hooks'
 import { contentService } from '../../services/contentService'
 
 export default function ArticleDetailPage() {
   const { slug } = useParams()
-  const { isAuthenticated } = useAuth()
+  const isAuthenticated = true
   const { addToast } = useToast()
   const queryClient = useQueryClient()
   const [markedRead, setMarkedRead] = useState(false)

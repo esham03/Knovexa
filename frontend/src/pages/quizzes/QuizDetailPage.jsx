@@ -9,13 +9,12 @@ import { GlassPanel } from '../../components/glass/GlassPanel'
 import { PageHeader } from '../../components/layout/PageHeader'
 import { ROUTES } from '../../config/navigation'
 import { QUERY_KEYS } from '../../config/queryKeys'
-import { useAuth, useToast } from '../../hooks'
+import { useToast } from '../../hooks'
 import { quizService } from '../../services/quizService'
 
 export default function QuizDetailPage() {
   const { slug } = useParams()
   const navigate = useNavigate()
-  const { isAuthenticated } = useAuth()
   const { addToast } = useToast()
 
   const quizQ = useQuery({
@@ -36,11 +35,6 @@ export default function QuizDetailPage() {
   const quiz = quizQ.data
 
   const handleStart = () => {
-    if (!isAuthenticated) {
-      addToast({ variant: 'info', title: 'Sign in to start this quiz and track your score.' })
-      navigate(ROUTES.LOGIN, { state: { from: { pathname: `/quizzes/${slug}` } } })
-      return
-    }
     startMutation.mutate()
   }
 

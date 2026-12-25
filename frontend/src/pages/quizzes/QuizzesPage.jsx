@@ -14,12 +14,11 @@ import { GlassPanel } from '../../components/glass/GlassPanel'
 import { PageHeader } from '../../components/layout/PageHeader'
 import { ROUTES } from '../../config/navigation'
 import { QUERY_KEYS } from '../../config/queryKeys'
-import { useAuth, useToast } from '../../hooks'
+import { useToast } from '../../hooks'
 import { contentService } from '../../services/contentService'
 import { quizService } from '../../services/quizService'
 
 export default function QuizzesPage() {
-  const { isAuthenticated } = useAuth()
   const { addToast } = useToast()
   const navigate = useNavigate()
   const [category, setCategory] = useState('')
@@ -59,11 +58,6 @@ export default function QuizzesPage() {
   })
 
   const handleRandomClick = () => {
-    if (!isAuthenticated) {
-      addToast({ variant: 'info', title: 'Sign in to start a quiz and save your score.' })
-      navigate(ROUTES.LOGIN)
-      return
-    }
     randomStart.mutate()
   }
 

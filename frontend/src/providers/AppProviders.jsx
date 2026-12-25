@@ -1,8 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MotionConfig } from 'motion/react'
-import { AuthProvider } from './AuthProvider'
-import { NotificationProvider } from './NotificationProvider'
-import { RealtimeProvider } from './RealtimeProvider'
 import { ThemeProvider } from './ThemeProvider'
 import { ToastProvider } from './ToastProvider'
 
@@ -11,7 +8,7 @@ const queryClient = new QueryClient({
     queries: {
       staleTime: 60 * 1000,
       gcTime: 5 * 60 * 1000,
-      retry: 1,
+      retry: 0,
       refetchOnWindowFocus: false,
     },
     mutations: {
@@ -25,13 +22,7 @@ export function AppProviders({ children }) {
     <MotionConfig reducedMotion="user">
       <QueryClientProvider client={queryClient}>
         <ThemeProvider>
-          <AuthProvider>
-            <RealtimeProvider>
-              <ToastProvider>
-                <NotificationProvider>{children}</NotificationProvider>
-              </ToastProvider>
-            </RealtimeProvider>
-          </AuthProvider>
+          <ToastProvider>{children}</ToastProvider>
         </ThemeProvider>
       </QueryClientProvider>
     </MotionConfig>

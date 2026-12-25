@@ -21,12 +21,12 @@ import { GlassCard } from '../../components/glass/GlassCard'
 import { PageHeader } from '../../components/layout/PageHeader'
 import { ROUTES } from '../../config/navigation'
 import { QUERY_KEYS } from '../../config/queryKeys'
-import { useAuth } from '../../hooks'
+import { localStore } from '../../data/localStore'
 import { dashboardService } from '../../services/dashboardService'
 import { quizService } from '../../services/quizService'
 
 export default function DashboardPage() {
-  const { user } = useAuth()
+  const user = localStore.getProfile()
 
   const summaryQ = useQuery({
     queryKey: QUERY_KEYS.dashboard.summary,

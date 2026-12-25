@@ -1,13 +1,10 @@
 import { Suspense, lazy, useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { ErrorBoundary } from '../components/feedback/ErrorBoundary'
 import { LoadingSpinner } from '../components/feedback/LoadingSpinner'
-import { ROUTES, USER_ROLES } from '../config/navigation'
-import { AdminLayout } from '../layouts/AdminLayout'
+import { ROUTES } from '../config/navigation'
 import { PublicLayout } from '../layouts/PublicLayout'
 import { StudentLayout } from '../layouts/StudentLayout'
-import { ProtectedRoute } from './ProtectedRoute'
-import { RoleRoute } from './RoleRoute'
 
 const HomePage = lazy(() => import('../pages/home/HomePage'))
 const AboutPage = lazy(() => import('../pages/about/AboutPage'))
@@ -28,15 +25,10 @@ const CurrentAffairsPage = lazy(() => import('../pages/current-affairs/CurrentAf
 const CurrentAffairDetailPage = lazy(() => import('../pages/current-affairs/CurrentAffairDetailPage'))
 const MonthlySummaryPage = lazy(() => import('../pages/current-affairs/MonthlySummaryPage'))
 const SearchPage = lazy(() => import('../pages/search/SearchPage'))
-const LoginPage = lazy(() => import('../pages/auth/LoginPage'))
-const RegisterPage = lazy(() => import('../pages/auth/RegisterPage'))
-const ForgotPasswordPage = lazy(() => import('../pages/auth/ForgotPasswordPage'))
-const ResetPasswordPage = lazy(() => import('../pages/auth/ResetPasswordPage'))
 const ProfilePage = lazy(() => import('../pages/auth/ProfilePage'))
 const DashboardPage = lazy(() => import('../pages/dashboard/DashboardPage'))
 const BookmarksPage = lazy(() => import('../pages/dashboard/BookmarksPage'))
 const QuizHistoryPage = lazy(() => import('../pages/dashboard/QuizHistoryPage'))
-const AdminPage = lazy(() => import('../pages/admin/AdminPage'))
 const NotFoundPage = lazy(() => import('../pages/not-found/NotFoundPage'))
 const DesignSystemPreview = lazy(() => import('../preview/DesignSystemPreview'))
 
@@ -52,15 +44,10 @@ const STATIC_TITLES = {
   [ROUTES.QUIZZES]: 'GK Quizzes | KnowSphere',
   [ROUTES.CURRENT_AFFAIRS]: 'Current Affairs | KnowSphere',
   [ROUTES.SEARCH]: 'Search | KnowSphere',
-  [ROUTES.LOGIN]: 'Log In | KnowSphere',
-  [ROUTES.REGISTER]: 'Create Account | KnowSphere',
-  [ROUTES.FORGOT_PASSWORD]: 'Forgot Password | KnowSphere',
-  [ROUTES.RESET_PASSWORD]: 'Reset Password | KnowSphere',
-  [ROUTES.DASHBOARD]: 'Student Dashboard | KnowSphere',
+  [ROUTES.DASHBOARD]: 'Dashboard | KnowSphere',
   [ROUTES.BOOKMARKS]: 'Bookmarks | KnowSphere',
   [ROUTES.QUIZ_HISTORY]: 'Quiz History | KnowSphere',
-  [ROUTES.PROFILE]: 'Profile & Preferences | KnowSphere',
-  [ROUTES.ADMIN]: 'Admin Overview | KnowSphere',
+  [ROUTES.PROFILE]: 'Preferences | KnowSphere',
   [ROUTES.DESIGN_SYSTEM]: 'Design System Preview | KnowSphere',
 }
 
@@ -106,13 +93,6 @@ function RouteTitleSync() {
     setMetaTag('name', 'description', description)
     setMetaTag('property', 'og:title', title)
     setMetaTag('property', 'og:description', description)
-    let canonical = document.querySelector('link[rel="canonical"]')
-    if (!canonical) {
-      canonical = document.createElement('link')
-      canonical.setAttribute('rel', 'canonical')
-      document.head.appendChild(canonical)
-    }
-    canonical.setAttribute('href', `${window.location.origin}${pathname}`)
   }, [pathname])
 
   return null
@@ -124,10 +104,9 @@ export function AppRouter() {
       <RouteTitleSync />
       <Suspense fallback={<LoadingSpinner fullScreen label="Loading page..." />}>
         <Routes>
-          {/* Isolated Phase 3 Design System Showcase */}
           <Route path={ROUTES.DESIGN_SYSTEM} element={<DesignSystemPreview />} />
 
-          {/* Public Layout Routes */}
+          {/* Public Layout Routes (No Auth Required) */}
           <Route element={<PublicLayout />}>
             <Route path={ROUTES.HOME} element={<HomePage />} />
             <Route path={ROUTES.ABOUT} element={<AboutPage />} />
@@ -146,54 +125,23 @@ export function AppRouter() {
             <Route path={ROUTES.CURRENT_AFFAIR_DETAIL} element={<CurrentAffairDetailPage />} />
             <Route path={ROUTES.CURRENT_AFFAIRS_MONTHLY} element={<MonthlySummaryPage />} />
             <Route path={ROUTES.SEARCH} element={<SearchPage />} />
-            <Route path={ROUTES.LOGIN} element={<LoginPage />} />
-            <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
-            <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgotPasswordPage />} />
-            <Route path={ROUTES.RESET_PASSWORD} element={<ResetPasswordPage />} />
+            <Route path={ROUTES.QUIZ_ATTEMPT} element={<QuizAttemptPage />} />
+            <Route path={ROUTES.QUIZ_RESULT} element={<QuizResultPage />} />
 
-            {/* Protected Quiz Attempt & Result Views */}
-            <Route
-              path={ROUTES.QUIZ_ATTEMPT}
-              element={
-                <ProtectedRoute>
-                  <QuizAttemptPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path={ROUTES.QUIZ_RESULT}
-              element={
-                <ProtectedRoute>
-                  <QuizResultPage />
-                </ProtectedRoute>
-              }
-            />
+            {/* Legacy auth URLs redirect directly to public dashboard */}
+            <Route path="/login" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
+            <Route path="/register" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
+            <Route path="/forgot-password" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
+            <Route path="/reset-password" element={<Navigate to={ROUTES.DASHBOARD} replace />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
 
-          {/* Student Dashboard Protected Routes */}
-          <Route
-            element={
-              <ProtectedRoute>
-                <StudentLayout />
-              </ProtectedRoute>
-            }
-          >
+          {/* Public Learning Dashboard (No Login Required) */}
+          <Route element={<StudentLayout />}>
             <Route path={ROUTES.DASHBOARD} element={<DashboardPage />} />
             <Route path={ROUTES.BOOKMARKS} element={<BookmarksPage />} />
             <Route path={ROUTES.QUIZ_HISTORY} element={<QuizHistoryPage />} />
             <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
-          </Route>
-
-          {/* Admin Role-Protected Routes (Phase 11 CMS deferred) */}
-          <Route
-            element={
-              <RoleRoute allowedRoles={[USER_ROLES.ADMIN, USER_ROLES.EDITOR]}>
-                <AdminLayout />
-              </RoleRoute>
-            }
-          >
-            <Route path={ROUTES.ADMIN} element={<AdminPage />} />
           </Route>
         </Routes>
       </Suspense>
