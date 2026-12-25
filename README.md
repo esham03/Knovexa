@@ -1,10 +1,22 @@
-# KnowSphere
+# KNOVEXA
 
-**Tagline:** *Learn Something New Every Day.*
+**Tagline:** *Ignite the Mind. Shape the Future.*
 
-KnowSphere is a free, modern, responsive full-stack educational General Knowledge (GK) web platform built for school students, college students, competitive exam aspirants, and GK enthusiasts.
+**Supporting Line:** Knowledge. Innovation. Intelligence.
 
-> **Current Project Status:** Phase 2 (Project Architecture & Environment Setup) complete. Business models, authentication flows, homepage UI, quizzes, and content APIs are intentionally deferred to upcoming phases.
+KNOVEXA is a free, modern, public General Knowledge (GK) learning platform designed for school students, college learners, competitive exam aspirants, and curious minds. It runs as a fast, **100% frontend-only React + Vite web application** — no login, signup, database, or backend server is required to explore and learn.
+
+---
+
+## Highlights
+
+- **Cinematic 3D Landing Page** — Custom dual-theme portrait with a tablet, rising particle streams, and six realistic PBR 3D educational models (Science, History, Geography, Technology, Politics & Governance, and General Knowledge).
+- **Dual Visual Themes with Eclipse Toggle**
+  - **Dark Mode:** Dark Graphite (`#121316`), Soft Cloud White (`#F2F4F1`), and Sunshine Yellow (`#FFC928`).
+  - **Light Mode:** Airy Sky Blue (`#DCEBFA`), Powder Blue (`#8DB9F0`), Warm Sunset Peach (`#F5B69E`), and Deep Navy (`#13294B`).
+- **Liquid Glass UI** — Curved floating top bar with Solar Eclipse theme switch and **Let's Learn →** dashboard CTA, translucent glass learning cards, and matching curved floating footer with a local session-aware visitor counter.
+- **Public Learning Dashboard** — Direct access to categories, topic hubs, Markdown articles, daily facts, current affairs, interactive quizzes with post-submission explanations, bookmarks, quiz history, search, and progress tracking.
+- **Local-First Storage** — All learning content is served from structured local datasets (`frontend/src/data/knowledgeData.js`), with bookmarks, quiz history, preferences, and visitor count persisted in `localStorage`.
 
 ---
 
@@ -12,159 +24,93 @@ KnowSphere is a free, modern, responsive full-stack educational General Knowledg
 
 | Layer | Technologies |
 | --- | --- |
-| **Frontend** | React, Vite, JavaScript + JSX, Tailwind CSS (`@tailwindcss/vite`), React Router DOM, Axios, TanStack Query, Lucide React, Recharts, React Hook Form, Zod |
-| **Backend** | Python 3.11+, Django, Django REST Framework, DRF Simple JWT, `django-cors-headers`, `django-filter`, `psycopg[binary]`, `python-decouple`, Pillow, Gunicorn, WhiteNoise |
-| **Database** | Neon PostgreSQL (SSL required) |
-| **Deployment** | Vercel (Frontend), Render (Backend), Neon (PostgreSQL) |
+| **Frontend** | React 19, Vite 8, JavaScript + JSX, Tailwind CSS v4, React Router DOM 7, Motion 15, TanStack Query v5 |
+| **3D & Graphics** | Three.js, React Three Fiber, Drei, Lucide React, Recharts |
+| **Linting & Tests** | Oxlint, Node.js test runner (`node --test`) |
+| **Archived Backend** | Existing Django + DRF source remains under `backend/` for reference (not required at runtime) |
 
 ---
 
-## Folder Structure
+## Project Structure
 
 ```text
-C:\KnowSphere\
-├── frontend\               # React + Vite SPA
-│   ├── public\
-│   ├── src\
-│   │   ├── api\            # Axios API client (/api/v1/)
-│   │   ├── assets\
-│   │   ├── components\     # common/, layout/, navigation/, ui/
-│   │   ├── config\         # Centralized env config
-│   │   ├── context\
-│   │   ├── hooks\
-│   │   ├── layouts\
-│   │   ├── pages\
-│   │   ├── services\
-│   │   ├── styles\         # Tailwind CSS + brand tokens
-│   │   ├── utils\
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── .env.example
+Knovexa/
+├── frontend/                  # Public React + Vite learning app (active runtime)
+│   ├── public/                # Static assets (favicon.svg, robots.txt)
+│   ├── src/
+│   │   ├── assets/            # KNOVEXA 3D logo & dual-theme student portraits
+│   │   ├── components/        # home/, layout/, navigation/, common/, ui/, forms/
+│   │   ├── config/            # Environment & navigation routes
+│   │   ├── data/              # Local GK dataset & localStorage persistence
+│   │   ├── hooks/             # Custom React hooks
+│   │   ├── layouts/           # Public & dashboard layouts
+│   │   ├── pages/             # Landing, dashboard, articles, quizzes, current affairs, search, about
+│   │   ├── providers/         # Query & theme providers
+│   │   ├── routes/            # React Router route configuration
+│   │   ├── services/          # Frontend-only data services (no API dependency)
+│   │   ├── styles/            # Tailwind v4 design tokens & themes
+│   │   └── tests/             # Unit tests
 │   ├── package.json
 │   └── vite.config.js
-├── backend\                # Django + DRF REST API
-│   ├── config\             # Split settings (base/dev/prod), urls, health view
-│   ├── apps\               # 10 modular apps (accounts..analytics)
-│   ├── requirements.txt
-│   ├── .env.example
-│   └── manage.py
-├── docs\
-│   ├── phase-1\            # Approved Phase 1 planning & specifications (12 docs)
-│   └── phase-2\            # Phase 2 architecture & setup docs (7 docs)
-├── scripts\                # Helper scripts (future automation)
-├── .gitignore
+├── backend/                   # Optional legacy Django REST backend (not required)
+├── docs/
+│   ├── frontend-only/         # Frontend-only architecture, data schema & QA docs
+│   └── landing-page-3d/       # 3D landing page assets, completion & responsive QA docs
+├── scripts/
+│   └── open-knovexa.ps1       # One-click PowerShell launcher
+├── open-knovexa.bat           # Windows double-click launcher
 └── README.md
 ```
 
 ---
 
-## Prerequisites
+## Quick Start
 
-- **Node.js** 20+ (tested on `v24.19.0`) & **npm** 10+
-- **Python** 3.11+ (tested on `3.11.9`)
-- **Git**
-- A **Neon PostgreSQL** database (required for DB migrations and production; optional for initial Phase 2 offline server check)
+### Option 1: Double-Click Launcher (Windows)
 
----
+Run `open-knovexa.bat` in the project root. It starts the Vite dev server and opens `http://localhost:5173` automatically.
 
-## Local Setup Instructions (Windows PowerShell)
+### Option 2: Manual Setup
 
-### 1. Frontend Setup
+**Prerequisites:** Node.js 20+ and npm 10+
 
 ```powershell
-cd C:\KnowSphere\frontend
-Copy-Item .env.example .env
+cd frontend
 npm install
 npm run dev
 ```
 
-Frontend runs at `http://localhost:5173`.
-
-### 2. Backend Setup
-
-```powershell
-cd C:\KnowSphere\backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-Copy-Item .env.example .env
-```
-
-Edit `backend\.env` locally with your own secret key and Neon PostgreSQL credentials (never commit `.env`!).
-
-Run system checks and start the API server:
-
-```powershell
-python manage.py check
-python manage.py runserver
-```
-
-Backend runs at `http://127.0.0.1:8000`.
-
-### 3. API Health Check
-
-Open or query:
-
-```powershell
-Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/v1/health/"
-```
-
-Expected JSON response:
-
-```json
-{
-  "status": "ok",
-  "application": "KnowSphere"
-}
-```
+Open `http://localhost:5173`.
 
 ---
 
-## Environment Variables
+## Available Scripts
 
-### Frontend (`frontend/.env.example`)
-| Variable | Local Default | Production Note |
-| --- | --- | --- |
-| `VITE_API_BASE_URL` | `http://127.0.0.1:8000/api/v1` | Set to Render API URL + `/api/v1` in Vercel |
+Run inside `frontend/`:
 
-### Backend (`backend/.env.example`)
-| Variable | Purpose | Production Requirement |
-| --- | --- | --- |
-| `DEBUG` | Django debug mode | Must be `False` (enforced in `production.py`) |
-| `SECRET_KEY` | Cryptographic signing key | Unique high-entropy random secret |
-| `ALLOWED_HOSTS` | Permitted hostnames (CSV) | Your Render domain & custom API domain |
-| `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, `DB_SSLMODE` | Neon PostgreSQL connection | Copy from Neon console; keep `DB_SSLMODE=require` |
-| `CORS_ALLOWED_ORIGINS` | Permitted frontend origins (CSV) | Your Vercel domain(s) |
-| `CSRF_TRUSTED_ORIGINS` | Trusted CSRF origins (CSV) | Your Vercel / Render HTTPS domain(s) |
-| `JWT_ACCESS_TOKEN_LIFETIME_MINUTES` | Access token TTL | Default `30` |
-| `JWT_REFRESH_TOKEN_LIFETIME_DAYS` | Refresh token TTL | Default `7` |
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local Vite development server |
+| `npm run build` | Build production assets to `frontend/dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run Oxlint checks |
 
-> **Never commit `.env` files or paste real credentials into source control.**
+Run realtime unit tests from the repo root:
 
----
-
-## Neon PostgreSQL Configuration
-
-1. Create a project and database named `knowsphere` in the [Neon Console](https://neon.tech/).
-2. Copy the host, database name, user, and password into your local `backend\.env` with `DB_PORT=5432` and `DB_SSLMODE=require`.
-3. Once configured, verify connectivity and apply Django's built-in framework migrations (no business models exist yet in Phase 2):
-   ```powershell
-   cd C:\KnowSphere\backend
-   .\.venv\Scripts\Activate.ps1
-   python manage.py migrate
-   ```
-
----
-
-## Deployment Architecture Overview
-
-- **Frontend (Vercel):** Builds `frontend/` via `npm run build`, serves static SPA assets over global CDN with `VITE_API_BASE_URL` pointing to Render.
-- **Backend (Render):** Runs `gunicorn config.wsgi:application` with `DJANGO_SETTINGS_MODULE=config.settings.production` and WhiteNoise serving Django Admin static files.
-- **Database (Neon PostgreSQL):** Managed serverless PostgreSQL connected securely over TLS (`sslmode=require`).
+```powershell
+node --test frontend/src/tests/realtime.test.js
+```
 
 ---
 
 ## Documentation
 
-- **Phase 1 (Planning & Specs):** [docs/phase-1/](file:///C:/KnowSphere/docs/phase-1/PROJECT_OVERVIEW.md)
-- **Phase 2 (Environment & Setup):** [docs/phase-2/](file:///C:/KnowSphere/docs/phase-2/PHASE_2_COMPLETION_REPORT.md)
+- **Frontend-Only Architecture:** [docs/frontend-only/FRONTEND_ONLY_ARCHITECTURE.md](docs/frontend-only/FRONTEND_ONLY_ARCHITECTURE.md)
+- **Local Data Structure:** [docs/frontend-only/LOCAL_DATA_STRUCTURE.md](docs/frontend-only/LOCAL_DATA_STRUCTURE.md)
+- **Public Dashboard:** [docs/frontend-only/PUBLIC_DASHBOARD_REPORT.md](docs/frontend-only/PUBLIC_DASHBOARD_REPORT.md)
+- **3D Landing Page:** [docs/landing-page-3d/LANDING_PAGE_COMPLETION_REPORT.md](docs/landing-page-3d/LANDING_PAGE_COMPLETION_REPORT.md)
+
+---
+
+© 2026 KNOVEXA. All rights reserved.  
+Designed & Developed by Esham Chari

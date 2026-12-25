@@ -1,6 +1,6 @@
 /**
  * Normalizes Axios/network errors into a consistent UI-friendly shape
- * matching KnowSphere's /api/v1/ error envelope contract.
+ * matching KNOVEXA's /api/v1/ error envelope contract.
  */
 export function normalizeApiError(error) {
   if (!error) {
@@ -47,7 +47,7 @@ export function normalizeApiError(error) {
   return {
     status: 0,
     code: 'NETWORK_ERROR',
-    message: 'Unable to reach the KnowSphere server. Please verify your connection.',
+    message: 'Unable to reach the KNOVEXA server. Please verify your connection.',
     details: null,
     isNetworkError: true,
   }

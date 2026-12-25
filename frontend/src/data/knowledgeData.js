@@ -1,5 +1,5 @@
 /**
- * KnowSphere — Local General Knowledge Dataset (Frontend-Only Edition)
+ * KNOVEXA — Local General Knowledge Dataset (Frontend-Only Edition)
  * Zero backend required. Structured to mirror the original REST API schema
  * so every page, filter, search, quiz, and dashboard view works seamlessly.
  */
@@ -533,7 +533,7 @@ export const DAILY_QUESTION = {
 }
 
 export const ACHIEVEMENTS = [
-  { id: 'first-quiz', title: 'First Quiz Completed', description: 'Finish your first GK quiz on KnowSphere.', threshold: 1, type: 'quizzes' },
+  { id: 'first-quiz', title: 'First Quiz Completed', description: 'Finish your first GK quiz on KNOVEXA.', threshold: 1, type: 'quizzes' },
   { id: 'bookworm', title: 'Curious Reader', description: 'Read 3 verified educational articles.', threshold: 3, type: 'articles' },
   { id: 'collector', title: 'Knowledge Collector', description: 'Bookmark 2 articles or quizzes for revision.', threshold: 2, type: 'bookmarks' },
   { id: 'high-scorer', title: 'Sharp Mind', description: 'Score 75% or higher on any quiz.', threshold: 75, type: 'best_score' },

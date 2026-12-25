@@ -8,8 +8,8 @@ export default function AboutPage() {
     <div className="space-y-8">
       <PageHeader
         eyebrow="Our Mission"
-        title="About KnowSphere"
-        description="Learn Something New Every Day. KnowSphere is a free, distraction-free General Knowledge learning platform built for school students, college learners, and competitive exam aspirants."
+        title="About KNOVEXA"
+        description="Ignite the Mind. Shape the Future. KNOVEXA is a free, distraction-free General Knowledge learning platform built for school students, college learners, and competitive exam aspirants."
         breadcrumbs={[{ label: 'Home', to: ROUTES.HOME }, { label: 'About' }]}
       />
       <div className="grid gap-5 md:grid-cols-3">

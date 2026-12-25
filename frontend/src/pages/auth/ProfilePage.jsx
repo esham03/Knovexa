@@ -9,14 +9,14 @@ import { useToast } from '../../hooks'
 export default function ProfilePage() {
   const { addToast } = useToast()
   const initial = localStore.getProfile()
-  const [fullName, setFullName] = useState(initial.full_name || 'KnowSphere Learner')
+  const [fullName, setFullName] = useState(initial.full_name || 'KNOVEXA Learner')
   const [bio, setBio] = useState(initial.bio || '')
   const [dailyGoal, setDailyGoal] = useState(String(initial.daily_goal || 3))
 
   const handleSave = (e) => {
     e.preventDefault()
     localStore.saveProfile({
-      full_name: fullName.trim() || 'KnowSphere Learner',
+      full_name: fullName.trim() || 'KNOVEXA Learner',
       bio: bio.trim(),
       daily_goal: Math.max(1, Number(dailyGoal) || 3),
     })
@@ -42,7 +42,7 @@ export default function ProfilePage() {
             name="fullName"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            placeholder="KnowSphere Learner"
+            placeholder="KNOVEXA Learner"
           />
           <Input
             label="Learning Bio"

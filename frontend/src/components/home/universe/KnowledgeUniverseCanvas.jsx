@@ -1,6 +1,6 @@
 import { Points, PointMaterial } from '@react-three/drei'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { BookToHeadStream, OrbitingKnowledgeTopics } from './TopicObjects3D'
 
@@ -15,31 +15,31 @@ function CosmicStarfield({ count = 900, reducedMotion = false, isDark = true }) 
   const positions = useMemo(() => {
     const arr = new Float32Array(count * 3)
     for (let i = 0; i < count; i += 1) {
-      const r = 6 + pseudoRandom(i * 3.1) * 18
-      const theta = pseudoRandom(i * 5.7) * Math.PI * 2
-      const phi = Math.acos(2 * pseudoRandom(i * 7.3) - 1)
-      arr[i * 3] = r * Math.sin(phi) * Math.cos(theta)
-      arr[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.72
-      arr[i * 3 + 2] = -Math.abs(r * Math.cos(phi)) - 2
+      const side = i % 2 === 0 ? 1 : -1
+      const x = side * (1.55 + pseudoRandom(i * 3.1) * 5.2)
+      const y = (pseudoRandom(i * 5.7) - 0.5) * 6.0
+      const z = -0.6 - pseudoRandom(i * 7.3) * 3.2
+      arr[i * 3] = x
+      arr[i * 3 + 1] = y
+      arr[i * 3 + 2] = z
     }
     return arr
   }, [count])
 
   useFrame((_, delta) => {
     if (reducedMotion || !pointsRef.current) return
-    pointsRef.current.rotation.y += delta * 0.008
-    pointsRef.current.rotation.x += delta * 0.003
+    pointsRef.current.rotation.z += Math.min(delta, 0.05) * 0.006
   })
 
   return (
     <Points ref={pointsRef} positions={positions} stride={3} frustumCulled={false}>
       <PointMaterial
         transparent
-        color={isDark ? '#cbd5e1' : '#336b82'}
-        size={isDark ? 0.04 : 0.046}
+        color={isDark ? '#cbd5e1' : '#1a3b6e'}
+        size={isDark ? 0.045 : 0.072}
         sizeAttenuation
         depthWrite={false}
-        opacity={isDark ? 0.45 : 0.36}
+        opacity={isDark ? 0.52 : 0.68}
       />
     </Points>
   )
@@ -51,31 +51,32 @@ function GoldenDustMotes({ count = 80, reducedMotion = false, isDark = true }) {
   const positions = useMemo(() => {
     const pos = new Float32Array(count * 3)
     for (let i = 0; i < count; i += 1) {
-      const angle = pseudoRandom(i * 2.13) * Math.PI * 2
-      const radius = 0.8 + pseudoRandom(i * 4.19) * 5.2
-      pos[i * 3] = Math.cos(angle) * radius
-      pos[i * 3 + 1] = (pseudoRandom(i * 6.41) - 0.5) * 4.8
-      pos[i * 3 + 2] = (pseudoRandom(i * 8.17) - 0.5) * 3.8
+      const side = i % 2 === 0 ? 1 : -1
+      const x = side * (1.55 + pseudoRandom(i * 2.13) * 3.6)
+      const y = (pseudoRandom(i * 6.41) - 0.5) * 4.4
+      const z = -0.8 - pseudoRandom(i * 8.17) * 2.8
+      pos[i * 3] = x
+      pos[i * 3 + 1] = y
+      pos[i * 3 + 2] = z
     }
     return pos
   }, [count])
 
-  useFrame((_, delta) => {
+  useFrame(({ clock }) => {
     if (reducedMotion || !pointsRef.current) return
-    pointsRef.current.rotation.y += delta * 0.035
-    pointsRef.current.rotation.x += delta * 0.008
+    pointsRef.current.position.y = Math.sin(clock.getElapsedTime() * 0.4) * 0.14
   })
 
   return (
     <Points ref={pointsRef} positions={positions} stride={3} frustumCulled={false}>
       <PointMaterial
         transparent
-        color={isDark ? '#f5c96b' : '#2d7d74'}
-        size={isDark ? 0.046 : 0.05}
+        color={isDark ? '#f5c96b' : '#d97757'}
+        size={isDark ? 0.05 : 0.078}
         sizeAttenuation
         depthWrite={false}
         blending={isDark ? THREE.AdditiveBlending : THREE.NormalBlending}
-        opacity={isDark ? 0.58 : 0.4}
+        opacity={isDark ? 0.65 : 0.72}
       />
     </Points>
   )
@@ -137,6 +138,20 @@ function SoftGoldenAura({ reducedMotion = false, isDark = true }) {
     [],
   )
 
+  useEffect(() => {
+    return () => {
+      bookGlowMat.dispose()
+      headGlowMat.dispose()
+    }
+  }, [bookGlowMat, headGlowMat])
+
+  useEffect(() => {
+    return () => {
+      bookGlowMat.dispose()
+      headGlowMat.dispose()
+    }
+  }, [bookGlowMat, headGlowMat])
+
   useFrame(({ clock }) => {
     const baseBook = isDark ? 0.3 : 0.14
     const baseHead = isDark ? 0.14 : 0.06
@@ -168,7 +183,7 @@ function SoftGoldenAura({ reducedMotion = false, isDark = true }) {
         <planeGeometry args={[2.8, 2.2]} />
       </mesh>
 
-      <mesh position={[0, 0.95, -1.5]} material={headGlowMat}>
+      <mesh ref={headGlowRef} position={[0, 0.95, -1.5]} material={headGlowMat}>
         <planeGeometry args={[6.2, 5.2]} />
       </mesh>
     </group>
@@ -191,6 +206,7 @@ export default function KnowledgeUniverseCanvas({
     <Canvas
       frameloop={isActive ? 'always' : 'demand'}
       dpr={isMobile ? 1 : [1, 1.25]}
+      performance={{ min: 0.5 }}
       camera={{ position: [0, 0.25, isMobile ? 7.4 : isTablet ? 6.8 : 6.1], fov: 42, near: 0.1, far: 60 }}
       gl={{
         antialias: false,
@@ -212,7 +228,7 @@ export default function KnowledgeUniverseCanvas({
       <directionalLight position={[-4, 5, 5]} intensity={isDark ? 1.15 : 0.95} color={isDark ? '#ffe7bd' : '#ffffff'} />
       <directionalLight position={[4, 2, 4]} intensity={isDark ? 0.85 : 0.6} color={isDark ? '#93c5fd' : '#1a6284'} />
       <pointLight position={[0, 0.5, 3.5]} intensity={isDark ? 1.2 : 0.7} color={isDark ? '#ffdf9e' : '#b9f12f'} distance={14} decay={2} />
-      <fog attach="fog" args={[isDark ? '#05070b' : '#f2f0e9', 7, 28]} />
+      <fog attach="fog" args={[isDark ? '#121316' : '#dcebfa', 16, 42]} />
 
       <CosmicStarfield count={starCount} reducedMotion={reducedMotion} isDark={isDark} />
       <GoldenDustMotes count={dustCount} reducedMotion={reducedMotion} isDark={isDark} />

@@ -56,9 +56,9 @@ class FakeWebSocket {
 describe('sanitizeWebSocketUrl', () => {
   it('strips sensitive JWT query params from WebSocket URLs', () => {
     const cleaned = sanitizeWebSocketUrl(
-      'wss://api.knowsphere.example/ws/updates/?token=secret&access=abc&jwt=xyz&v=1',
+      'wss://api.knovexa.example/ws/updates/?token=secret&access=abc&jwt=xyz&v=1',
     )
-    assert.equal(cleaned, 'wss://api.knowsphere.example/ws/updates/?v=1')
+    assert.equal(cleaned, 'wss://api.knovexa.example/ws/updates/?v=1')
     assert.ok(!cleaned.includes('secret'))
     assert.ok(!cleaned.includes('jwt'))
   })

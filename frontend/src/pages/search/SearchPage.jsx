@@ -61,7 +61,7 @@ export default function SearchPage() {
     <div className="space-y-8">
       <PageHeader
         eyebrow="Cross-Content Discovery"
-        title="Search KnowSphere"
+        title="Search KNOVEXA"
         description="Search across published articles, GK categories, topics, quizzes, interesting facts, and current affairs."
         breadcrumbs={[{ label: 'Home', to: ROUTES.HOME }, { label: 'Search' }]}
       />
@@ -151,7 +151,7 @@ export default function SearchPage() {
           description="Try searching for a constitutional article, space mission, river system, or quiz topic."
         />
       ) : searchQ.isLoading ? (
-        <LoadingSpinner label="Searching KnowSphere..." />
+        <LoadingSpinner label="Searching KNOVEXA..." />
       ) : searchQ.isError ? (
         <ErrorState onRetry={searchQ.refetch} />
       ) : totalHits === 0 ? (

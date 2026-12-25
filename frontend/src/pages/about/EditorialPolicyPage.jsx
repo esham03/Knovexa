@@ -9,7 +9,7 @@ export default function EditorialPolicyPage() {
       <PageHeader
         eyebrow="Trust & Verification"
         title="Editorial Policy"
-        description="How KnowSphere researches, verifies, reviews, and maintains educational accuracy."
+        description="How KNOVEXA researches, verifies, reviews, and maintains educational accuracy."
         breadcrumbs={[{ label: 'Home', to: ROUTES.HOME }, { label: 'Editorial Policy' }]}
       />
       <GlassCard className="space-y-4 text-sm leading-relaxed text-[var(--ks-text-secondary)]">

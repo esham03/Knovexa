@@ -1,5 +1,5 @@
 /**
- * Default configuration constants for KnowSphere's Live Update Orchestrator.
+ * Default configuration constants for KNOVEXA's Live Update Orchestrator.
  * Runtime values are passed from APP_CONFIG (never hardcoded production URLs).
  */
 export const REALTIME_STATUS = {

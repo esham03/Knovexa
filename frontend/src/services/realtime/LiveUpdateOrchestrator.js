@@ -7,7 +7,7 @@ import { ReconnectManager } from './reconnectManager.js'
 import { WebSocketClient } from './WebSocketClient.js'
 
 /**
- * Centralized coordinator for KnowSphere real-time updates (Django Channels contract).
+ * Centralized coordinator for KNOVEXA real-time updates (optional WebSocket contract).
  * Handles WebSocket lifecycle, duplicate prevention, exponential backoff, event dispatch,
  * TanStack Query invalidation, offline awareness, and graceful fallback polling.
  */

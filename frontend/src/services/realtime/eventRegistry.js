@@ -1,7 +1,7 @@
 import { QUERY_KEYS } from '../../config/queryKeys.js'
 
 /**
- * Canonical KnowSphere real-time event contract (intended Django Channels backend).
+ * Canonical KNOVEXA real-time event contract (optional WebSocket backend).
  * Clients are read-only consumers; privileged events may NEVER originate from browsers.
  */
 export const REALTIME_EVENTS = {

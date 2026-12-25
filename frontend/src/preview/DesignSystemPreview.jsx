@@ -70,7 +70,7 @@ const SEARCH_ITEMS = [
   { label: 'National Current Affairs — December 2026', type: 'Current Affairs' },
 ]
 
-function KnowSphereMark() {
+function KnovexaMark() {
   return (
     <svg
       width="32"
@@ -185,10 +185,10 @@ export default function DesignSystemPreview() {
           className="glass-clear flex h-[68px] items-center justify-between gap-4 rounded-2xl px-4 sm:px-6"
         >
           <div className="flex items-center gap-3">
-            <KnowSphereMark />
+            <KnovexaMark />
             <div className="leading-tight">
               <span className="font-heading block text-base font-bold tracking-tight">
-                KnowSphere
+                KNOVEXA
               </span>
               <span className="hidden text-[11px] text-[var(--ks-text-muted)] sm:block">
                 Phase 3 Design System Preview
@@ -262,11 +262,11 @@ export default function DesignSystemPreview() {
                 Liquid Clear Glass + 3D Depth System
               </span>
               <h1 className="font-heading text-3xl font-bold tracking-tight sm:text-5xl sm:leading-[1.12]">
-                Learn Something New{' '}
+                Ignite the Mind.{' '}
                 <span className="text-[#4D8DCE]">Every Day.</span>
               </h1>
               <p className="max-w-xl text-base leading-relaxed text-[var(--ks-text-secondary)]">
-                An isolated preview demonstrating KnowSphere&apos;s four liquid glass
+                An isolated preview demonstrating KNOVEXA&apos;s four liquid glass
                 materials, 3D knowledge composition, typography, controls, light/dark
                 themes, and fluid motion tokens — alongside the Phase 4 application shell
                 at <span className="font-mono text-sm">/</span>.
@@ -616,7 +616,7 @@ export default function DesignSystemPreview() {
               Quiz Submission Confirmation
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
-              This preview demonstrates KnowSphere&apos;s high-contrast smoked glass
+              This preview demonstrates KNOVEXA&apos;s high-contrast smoked glass
               modal surface, backdrop blur, Escape-key close, and accessible dialog
               semantics.
             </p>

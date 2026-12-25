@@ -2,18 +2,16 @@ import { motion } from 'motion/react'
 import { useTheme } from '../../hooks'
 import { cn } from '../../utils/cn'
 
-export function AboutKnowSphereSection() {
+export function AboutKnovexaSection() {
   const { isDark } = useTheme()
 
   return (
     <section
-      id="about-knowsphere"
-      aria-labelledby="about-knowsphere-heading"
+      id="about-knovexa"
+      aria-labelledby="about-knovexa-heading"
       className={cn(
-        'relative w-full border-t py-10 sm:py-12 transition-colors duration-300',
-        isDark
-          ? 'border-white/[0.1] text-stone-100'
-          : 'border-[#0b3048]/18 text-[#072031]',
+        'relative w-full py-10 sm:py-12 transition-colors duration-300',
+        isDark ? 'text-[#f2f4f1]' : 'text-[#13294b]',
       )}
     >
       <motion.div
@@ -23,31 +21,38 @@ export function AboutKnowSphereSection() {
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className="mx-auto w-full max-w-[1440px] space-y-6 px-4 sm:px-6 lg:px-10"
       >
-        <div className="space-y-2 text-center">
+        <div
+          className={cn(
+            'mx-auto max-w-3xl space-y-2 rounded-2xl border px-6 py-4 text-center',
+            isDark
+              ? 'border-[#f2f4f1]/14 bg-[#121316]/90 shadow-[0_8px_24px_rgba(0,0,0,0.28)]'
+              : 'border-[#1a3b6e]/14 bg-[#dcebfa]/92 shadow-[0_8px_24px_rgba(26,59,110,0.08)]',
+          )}
+        >
           <p
             className={cn(
               'text-[11px] font-bold uppercase tracking-[0.16em]',
-              isDark ? 'text-amber-300/90' : 'text-[#0b3048]',
+              isDark ? 'text-[#ffc928]' : 'text-[#3b7dd8]',
             )}
           >
             Our Story
           </p>
           <h2
-            id="about-knowsphere-heading"
+            id="about-knovexa-heading"
             className={cn(
               'font-heading text-2xl font-extrabold tracking-tight sm:text-3xl',
-              isDark ? 'text-white' : 'text-[#072031]',
+              isDark ? 'text-[#f2f4f1]' : 'text-[#13294b]',
             )}
           >
-            About KnowSphere
+            About KNOVEXA
           </h2>
           <p
             className={cn(
               'mx-auto max-w-3xl text-sm font-medium leading-relaxed',
-              isDark ? 'text-stone-300/85' : 'text-[#12384e]',
+              isDark ? 'text-[#d4d7d2]' : 'text-[#2c476e]',
             )}
           >
-            KnowSphere is a general knowledge learning platform designed to make
+            KNOVEXA is a general knowledge learning platform designed to make
             discovering information engaging, accessible and enjoyable. It brings
             together educational topics, informative articles, interactive quizzes,
             daily facts and current affairs in one place.
@@ -57,16 +62,16 @@ export function AboutKnowSphereSection() {
         <div className="grid gap-3.5 sm:grid-cols-2">
           <div
             className={cn(
-              'rounded-2xl border p-4 sm:p-5 backdrop-blur-sm',
+              'rounded-2xl border p-4 sm:p-5',
               isDark
-                ? 'border-white/[0.16] bg-[#0a1019]/58 shadow-[0_8px_24px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.2)]'
-                : 'border-[#0b3048]/24 bg-white/[0.52] shadow-[0_10px_28px_rgba(11,48,72,0.11),inset_0_1px_1px_rgba(255,255,255,0.95)]',
+                ? 'border-[#f2f4f1]/16 bg-[#191b1f]/86 shadow-[0_8px_24px_rgba(0,0,0,0.34),inset_0_1px_0_rgba(242,244,241,0.16)]'
+                : 'border-[#1a3b6e]/18 bg-white/78 shadow-[0_10px_28px_rgba(26,59,110,0.09),inset_0_1px_1px_rgba(255,255,255,0.95)]',
             )}
           >
             <p
               className={cn(
                 'font-heading text-sm font-bold',
-                isDark ? 'text-amber-300' : 'text-[#072031]',
+                isDark ? 'text-[#ffc928]' : 'text-[#13294b]',
               )}
             >
               Our Mission
@@ -74,7 +79,7 @@ export function AboutKnowSphereSection() {
             <p
               className={cn(
                 'mt-1.5 text-xs font-medium leading-relaxed sm:text-sm',
-                isDark ? 'text-stone-200/90' : 'text-[#0f3045]',
+                isDark ? 'text-[#d4d7d2]' : 'text-[#2c476e]',
               )}
             >
               To make learning a daily habit by providing an engaging platform where
@@ -85,16 +90,16 @@ export function AboutKnowSphereSection() {
 
           <div
             className={cn(
-              'rounded-2xl border p-4 sm:p-5 backdrop-blur-sm',
+              'rounded-2xl border p-4 sm:p-5',
               isDark
-                ? 'border-white/[0.16] bg-[#0a1019]/58 shadow-[0_8px_24px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.2)]'
-                : 'border-[#0b3048]/24 bg-white/[0.52] shadow-[0_10px_28px_rgba(11,48,72,0.11),inset_0_1px_1px_rgba(255,255,255,0.95)]',
+                ? 'border-[#f2f4f1]/16 bg-[#191b1f]/86 shadow-[0_8px_24px_rgba(0,0,0,0.34),inset_0_1px_0_rgba(242,244,241,0.16)]'
+                : 'border-[#1a3b6e]/18 bg-white/78 shadow-[0_10px_28px_rgba(26,59,110,0.09),inset_0_1px_1px_rgba(255,255,255,0.95)]',
             )}
           >
             <p
               className={cn(
                 'font-heading text-sm font-bold',
-                isDark ? 'text-amber-300' : 'text-[#072031]',
+                isDark ? 'text-[#ffc928]' : 'text-[#13294b]',
               )}
             >
               Our Vision
@@ -102,7 +107,7 @@ export function AboutKnowSphereSection() {
             <p
               className={cn(
                 'mt-1.5 text-xs font-medium leading-relaxed sm:text-sm',
-                isDark ? 'text-stone-200/90' : 'text-[#0f3045]',
+                isDark ? 'text-[#d4d7d2]' : 'text-[#2c476e]',
               )}
             >
               To create an accessible knowledge universe that encourages curiosity,

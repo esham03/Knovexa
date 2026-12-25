@@ -1,7 +1,7 @@
 /**
  * Subtle General Knowledge ambient backdrop (orbital meridians, coordinate grid,
  * and Deep Midnight Teal / Vibrant Neon Lime glows) designed to refract cleanly
- * through KnowSphere's transparent liquid glass surfaces.
+ * through KNOVEXA's transparent liquid glass surfaces.
  */
 export function GkAmbientBackdrop() {
   return (

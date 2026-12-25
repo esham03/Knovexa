@@ -10,7 +10,7 @@ export function SearchInput({
   onClear,
   onSubmit,
   placeholder = 'Search categories, articles, quizzes...',
-  ariaLabel = 'Search KnowSphere',
+  ariaLabel = 'Search KNOVEXA',
   className = '',
   ...props
 }) {

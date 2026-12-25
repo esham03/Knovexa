@@ -26,7 +26,7 @@ export function StudentLayout({ children }) {
       <div className="relative z-10">
         <header className="glass-clear sticky top-0 z-40 w-full rounded-none border-x-0 border-t-0">
           <div className="mx-auto flex h-[66px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          <Link to={ROUTES.HOME} aria-label="KnowSphere home">
+          <Link to={ROUTES.HOME} aria-label="KNOVEXA home">
             <BrandLogo compact />
           </Link>
           <div className="flex items-center gap-2">
@@ -37,7 +37,7 @@ export function StudentLayout({ children }) {
             >
               <Avatar name={profile.full_name || 'Learner'} size="sm" />
               <span className="hidden text-xs font-semibold sm:inline">
-                {profile.full_name || 'KnowSphere Learner'}
+                {profile.full_name || 'KNOVEXA Learner'}
               </span>
             </Link>
           </div>

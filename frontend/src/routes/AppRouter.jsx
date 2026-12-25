@@ -33,22 +33,22 @@ const NotFoundPage = lazy(() => import('../pages/not-found/NotFoundPage'))
 const DesignSystemPreview = lazy(() => import('../preview/DesignSystemPreview'))
 
 const STATIC_TITLES = {
-  [ROUTES.HOME]: 'KnowSphere — Learn Something New Every Day.',
-  [ROUTES.ABOUT]: 'About | KnowSphere',
-  [ROUTES.EDITORIAL_POLICY]: 'Editorial Policy | KnowSphere',
-  [ROUTES.SOURCES]: 'Trusted Sources | KnowSphere',
-  [ROUTES.PRIVACY]: 'Privacy | KnowSphere',
-  [ROUTES.CATEGORIES]: 'GK Categories | KnowSphere',
-  [ROUTES.ARTICLES]: 'Educational Articles | KnowSphere',
-  [ROUTES.FACTS]: 'Interesting Facts | KnowSphere',
-  [ROUTES.QUIZZES]: 'GK Quizzes | KnowSphere',
-  [ROUTES.CURRENT_AFFAIRS]: 'Current Affairs | KnowSphere',
-  [ROUTES.SEARCH]: 'Search | KnowSphere',
-  [ROUTES.DASHBOARD]: 'Dashboard | KnowSphere',
-  [ROUTES.BOOKMARKS]: 'Bookmarks | KnowSphere',
-  [ROUTES.QUIZ_HISTORY]: 'Quiz History | KnowSphere',
-  [ROUTES.PROFILE]: 'Preferences | KnowSphere',
-  [ROUTES.DESIGN_SYSTEM]: 'Design System Preview | KnowSphere',
+  [ROUTES.HOME]: 'KNOVEXA — Ignite the Mind. Shape the Future.',
+  [ROUTES.ABOUT]: 'About | KNOVEXA',
+  [ROUTES.EDITORIAL_POLICY]: 'Editorial Policy | KNOVEXA',
+  [ROUTES.SOURCES]: 'Trusted Sources | KNOVEXA',
+  [ROUTES.PRIVACY]: 'Privacy | KNOVEXA',
+  [ROUTES.CATEGORIES]: 'GK Categories | KNOVEXA',
+  [ROUTES.ARTICLES]: 'Educational Articles | KNOVEXA',
+  [ROUTES.FACTS]: 'Interesting Facts | KNOVEXA',
+  [ROUTES.QUIZZES]: 'GK Quizzes | KNOVEXA',
+  [ROUTES.CURRENT_AFFAIRS]: 'Current Affairs | KNOVEXA',
+  [ROUTES.SEARCH]: 'Search | KNOVEXA',
+  [ROUTES.DASHBOARD]: 'Dashboard | KNOVEXA',
+  [ROUTES.BOOKMARKS]: 'Bookmarks | KNOVEXA',
+  [ROUTES.QUIZ_HISTORY]: 'Quiz History | KNOVEXA',
+  [ROUTES.PROFILE]: 'Preferences | KNOVEXA',
+  [ROUTES.DESIGN_SYSTEM]: 'Design System Preview | KNOVEXA',
 }
 
 function setMetaTag(attrName, attrValue, content) {
@@ -68,28 +68,28 @@ function RouteTitleSync() {
     let title = STATIC_TITLES[pathname]
     if (!title) {
       if (pathname.startsWith('/categories/')) {
-        title = 'Category Details | KnowSphere'
+        title = 'Category Details | KNOVEXA'
       } else if (pathname.startsWith('/topics/')) {
-        title = 'Topic Hub | KnowSphere'
+        title = 'Topic Hub | KNOVEXA'
       } else if (pathname.startsWith('/articles/')) {
-        title = 'Article | KnowSphere'
+        title = 'Article | KNOVEXA'
       } else if (pathname.startsWith('/quizzes/')) {
-        title = 'Quiz Details | KnowSphere'
+        title = 'Quiz Details | KNOVEXA'
       } else if (pathname.startsWith('/current-affairs/monthly/')) {
-        title = 'Monthly Current Affairs | KnowSphere'
+        title = 'Monthly Current Affairs | KNOVEXA'
       } else if (pathname.startsWith('/current-affairs/')) {
-        title = 'Current Affairs Brief | KnowSphere'
+        title = 'Current Affairs Brief | KNOVEXA'
       } else if (pathname.includes('/result')) {
-        title = 'Quiz Result | KnowSphere'
+        title = 'Quiz Result | KNOVEXA'
       } else if (pathname.startsWith('/attempts/')) {
-        title = 'Quiz Attempt | KnowSphere'
+        title = 'Quiz Attempt | KNOVEXA'
       } else {
-        title = '404 — Page Not Found | KnowSphere'
+        title = '404 — Page Not Found | KNOVEXA'
       }
     }
     document.title = title
     const description =
-      'KnowSphere — Learn Something New Every Day with verified General Knowledge articles, interactive quizzes, interesting facts, and current affairs.'
+      'KNOVEXA — Ignite the Mind. Shape the Future. Knowledge. Innovation. Intelligence.'
     setMetaTag('name', 'description', description)
     setMetaTag('property', 'og:title', title)
     setMetaTag('property', 'og:description', description)

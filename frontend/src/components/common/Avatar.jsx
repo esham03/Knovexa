@@ -13,7 +13,7 @@ const SIZES = {
   lg: 'h-12 w-12 text-base',
 }
 
-export function Avatar({ name = 'KnowSphere User', src = '', size = 'md', className = '' }) {
+export function Avatar({ name = 'KNOVEXA Learner', src = '', size = 'md', className = '' }) {
   if (src) {
     return (
       <img

@@ -8,7 +8,7 @@ export default function PrivacyPage() {
       <PageHeader
         eyebrow="Platform Policies"
         title="Privacy & Data Handling"
-        description="KnowSphere collects only the minimal data required to support learning progress, bookmarks, and secure authentication."
+        description="KNOVEXA stores learning progress, bookmarks, and preferences locally in your browser. No account or personal data upload is required."
         breadcrumbs={[{ label: 'Home', to: ROUTES.HOME }, { label: 'Privacy' }]}
       />
       <GlassCard className="space-y-3 text-sm leading-relaxed text-[var(--ks-text-secondary)]">

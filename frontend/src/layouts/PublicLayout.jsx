@@ -16,8 +16,8 @@ export function PublicLayout({ children }) {
       className={
         isFullBleedLanding
           ? isDark
-            ? 'relative min-h-screen bg-[#080a0d] text-[var(--ks-text)]'
-            : 'relative min-h-screen bg-[#dff3ea] text-[var(--ks-text)]'
+            ? 'relative min-h-screen bg-[#121316] text-[#f2f4f1]'
+            : 'relative min-h-screen bg-[#dcebfa] text-[#13294b]'
           : 'ks-ambient-canvas relative min-h-screen text-[var(--ks-text)]'
       }
     >

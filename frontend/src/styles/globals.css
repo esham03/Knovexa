@@ -1,34 +1,34 @@
 @import "tailwindcss";
 
 /*
- * KnowSphere — Centralized Design Tokens (Tailwind CSS v4)
+ * KNOVEXA — Centralized Design Tokens (Tailwind CSS v4)
  * Visual System: Premium 3D + Liquid Clear Glass + Advanced Motion
  * Brand Palette: Deep Midnight Teal #0B3048 | Soft Pearl #F2F0E9 | Vibrant Neon Lime #B9F12F
  */
 
 @theme {
-  /* Semantic Brand Tokens */
-  --color-primary: #0b3048;
-  --color-primary-hover: #082436;
-  --color-primary-active: #051826;
-  --color-primary-soft: #e3ecef;
-  --color-secondary: #1a6284;
-  --color-secondary-hover: #144d68;
-  --color-secondary-soft: #e2f0f6;
-  --color-accent: #b9f12f;
-  --color-accent-hover: #a6dc20;
-  --color-accent-soft: #effad0;
-  --color-accent-text: #3a5404;
+  /* Semantic Brand Tokens — Light Mode (Powder Blue #8DB9F0 · Sky Blue #DCEBFA · Warm Sunset Peach #F5B69E) */
+  --color-primary: #1a3b6e;
+  --color-primary-hover: #132c52;
+  --color-primary-active: #0d1f3a;
+  --color-primary-soft: #d4e5f7;
+  --color-secondary: #3b7dd8;
+  --color-secondary-hover: #2b64b5;
+  --color-secondary-soft: #dcebfa;
+  --color-accent: #f5b69e;
+  --color-accent-hover: #ee9f82;
+  --color-accent-soft: #fdeadf;
+  --color-accent-text: #4a2315;
 
   /* Neutrals & Surfaces */
-  --color-background: #f2f0e9;
+  --color-background: #dcebfa;
   --color-surface: #ffffff;
-  --color-surface-subtle: #e8e5dc;
-  --color-text-primary: #0b3048;
-  --color-text-secondary: #3b5263;
-  --color-text-muted: #5b7080;
-  --color-border: #d8d4c8;
-  --color-border-strong: #c2bdb0;
+  --color-surface-subtle: #cfe2f6;
+  --color-text-primary: #13294b;
+  --color-text-secondary: #2c476e;
+  --color-text-muted: #4f6b8f;
+  --color-border: rgba(26, 59, 110, 0.16);
+  --color-border-strong: rgba(26, 59, 110, 0.28);
 
   /* Supporting Semantic Status Tokens */
   --color-success: #16a34a;
@@ -70,46 +70,46 @@
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Light Liquid Glass Theme (Default — Soft Pearl + Deep Midnight Teal + Neon Lime) */
+/* Light Liquid Glass Theme (Powder Blue #8DB9F0 + Airy Sky Blue #DCEBFA + Warm Sunset Peach #F5B69E) */
 :root {
   color-scheme: light;
 
-  --ks-bg: #f2f0e9;
-  --ks-bg-radial-a: rgba(11, 48, 72, 0.09);
-  --ks-bg-radial-b: rgba(26, 98, 132, 0.08);
-  --ks-bg-radial-c: rgba(185, 241, 47, 0.16);
+  --ks-bg: #dcebfa;
+  --ks-bg-radial-a: rgba(141, 185, 240, 0.36);
+  --ks-bg-radial-b: rgba(220, 235, 250, 0.65);
+  --ks-bg-radial-c: rgba(245, 182, 158, 0.28);
   --ks-surface: #ffffff;
-  --ks-surface-subtle: #e8e5dc;
-  --ks-text: #0b3048;
-  --ks-text-secondary: #3b5263;
-  --ks-text-muted: #5b7080;
-  --ks-border: rgba(11, 48, 72, 0.13);
+  --ks-surface-subtle: #cfe2f6;
+  --ks-text: #13294b;
+  --ks-text-secondary: #2c476e;
+  --ks-text-muted: #4f6b8f;
+  --ks-border: rgba(26, 59, 110, 0.16);
 
   /* Clear Liquid Glass */
-  --glass-clear-bg: rgba(255, 255, 255, 0.34);
-  --glass-clear-border: rgba(255, 255, 255, 0.65);
-  --glass-clear-shadow: 0 8px 32px rgba(11, 48, 72, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --glass-clear-bg: rgba(255, 255, 255, 0.38);
+  --glass-clear-border: rgba(255, 255, 255, 0.78);
+  --glass-clear-shadow: 0 8px 32px rgba(45, 54, 99, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.92);
 
   /* Frosted Glass */
-  --glass-frosted-bg: rgba(255, 255, 255, 0.44);
-  --glass-frosted-border: rgba(255, 255, 255, 0.58);
-  --glass-frosted-shadow: 0 12px 36px rgba(11, 48, 72, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --glass-frosted-bg: rgba(255, 255, 255, 0.48);
+  --glass-frosted-border: rgba(255, 255, 255, 0.72);
+  --glass-frosted-shadow: 0 12px 36px rgba(45, 54, 99, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.88);
 
   /* Smoked Glass (used strategically for dark floating contrast panels) */
-  --glass-smoked-bg: rgba(11, 48, 72, 0.72);
-  --glass-smoked-border: rgba(185, 241, 47, 0.26);
-  --glass-smoked-text: #f2f0e9;
-  --glass-smoked-shadow: 0 20px 50px rgba(7, 30, 46, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --glass-smoked-bg: rgba(30, 36, 64, 0.78);
+  --glass-smoked-border: rgba(245, 182, 158, 0.36);
+  --glass-smoked-text: #f6f6fc;
+  --glass-smoked-shadow: 0 20px 50px rgba(24, 30, 56, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 
   /* Crystal Glass (elevated specular cards / hero elements) */
   --glass-crystal-bg: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.54) 0%,
-    rgba(242, 240, 233, 0.28) 55%,
-    rgba(255, 255, 255, 0.46) 100%
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(233, 232, 248, 0.34) 55%,
+    rgba(245, 182, 158, 0.18) 100%
   );
-  --glass-crystal-border: rgba(255, 255, 255, 0.78);
-  --glass-crystal-shadow: 0 20px 48px rgba(11, 48, 72, 0.11), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  --glass-crystal-border: rgba(255, 255, 255, 0.84);
+  --glass-crystal-shadow: 0 20px 48px rgba(45, 54, 99, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.94);
 
   /* Elevation & Motion */
   --ks-shadow-sm: 0 2px 8px rgba(11, 48, 72, 0.05);
@@ -121,42 +121,54 @@
   --ks-nav-height: 72px;
 }
 
-/* Dark Smoked Glass Theme (Deep Midnight Teal + Soft Pearl + Neon Lime) */
+/* Dark Smoked Glass Theme (Deep Graphite #1C1D20 + Soft Cloud White #F2F4F1 + Sunshine Yellow #FFC928) */
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --ks-bg: #071e2e;
-  --ks-bg-radial-a: rgba(26, 98, 132, 0.28);
-  --ks-bg-radial-b: rgba(11, 48, 72, 0.56);
-  --ks-bg-radial-c: rgba(185, 241, 47, 0.12);
-  --ks-surface: #0b3048;
-  --ks-surface-subtle: #113d5a;
-  --ks-text: #f2f0e9;
-  --ks-text-secondary: #cbd5de;
-  --ks-text-muted: #90a4b4;
-  --ks-border: rgba(242, 240, 233, 0.14);
+  --color-primary: #ffc928;
+  --color-primary-hover: #f5bc16;
+  --color-primary-active: #e0a80c;
+  --color-primary-soft: rgba(255, 201, 40, 0.14);
+  --color-secondary: #ffc928;
+  --color-secondary-hover: #f5bc16;
+  --color-secondary-soft: rgba(255, 201, 40, 0.14);
+  --color-accent: #ffc928;
+  --color-accent-hover: #f5bc16;
+  --color-accent-soft: rgba(255, 201, 40, 0.16);
+  --color-accent-text: #1c1d20;
 
-  --glass-clear-bg: rgba(11, 48, 72, 0.32);
-  --glass-clear-border: rgba(242, 240, 233, 0.18);
-  --glass-clear-shadow: 0 10px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(242, 240, 233, 0.16);
+  --ks-bg: #121316;
+  --ks-bg-radial-a: rgba(255, 201, 40, 0.10);
+  --ks-bg-radial-b: rgba(242, 244, 241, 0.04);
+  --ks-bg-radial-c: rgba(255, 201, 40, 0.06);
+  --ks-surface: #191b1f;
+  --ks-surface-subtle: #202328;
+  --ks-text: #f2f4f1;
+  --ks-text-secondary: #d4d7d2;
+  --ks-text-muted: #9ca29c;
+  --ks-border: rgba(242, 244, 241, 0.15);
 
-  --glass-frosted-bg: rgba(11, 48, 72, 0.44);
-  --glass-frosted-border: rgba(242, 240, 233, 0.2);
-  --glass-frosted-shadow: 0 14px 40px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(242, 240, 233, 0.14);
+  --glass-clear-bg: rgba(28, 29, 32, 0.42);
+  --glass-clear-border: rgba(242, 244, 241, 0.18);
+  --glass-clear-shadow: 0 10px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(242, 244, 241, 0.16);
 
-  --glass-smoked-bg: rgba(5, 22, 34, 0.68);
-  --glass-smoked-border: rgba(185, 241, 47, 0.28);
-  --glass-smoked-text: #f2f0e9;
-  --glass-smoked-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(242, 240, 233, 0.14);
+  --glass-frosted-bg: rgba(36, 38, 42, 0.56);
+  --glass-frosted-border: rgba(242, 244, 241, 0.2);
+  --glass-frosted-shadow: 0 14px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(242, 244, 241, 0.14);
+
+  --glass-smoked-bg: rgba(22, 23, 26, 0.72);
+  --glass-smoked-border: rgba(255, 201, 40, 0.3);
+  --glass-smoked-text: #f2f4f1;
+  --glass-smoked-shadow: 0 24px 60px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(242, 244, 241, 0.14);
 
   --glass-crystal-bg: linear-gradient(
     135deg,
-    rgba(242, 240, 233, 0.12) 0%,
-    rgba(11, 48, 72, 0.34) 55%,
-    rgba(185, 241, 47, 0.08) 100%
+    rgba(242, 244, 241, 0.11) 0%,
+    rgba(28, 29, 32, 0.48) 55%,
+    rgba(255, 201, 40, 0.08) 100%
   );
-  --glass-crystal-border: rgba(242, 240, 233, 0.24);
-  --glass-crystal-shadow: 0 22px 52px rgba(0, 0, 0, 0.44), inset 0 1px 1px rgba(242, 240, 233, 0.2);
+  --glass-crystal-border: rgba(242, 244, 241, 0.24);
+  --glass-crystal-shadow: 0 22px 52px rgba(0, 0, 0, 0.46), inset 0 1px 1px rgba(242, 244, 241, 0.2);
 }
 
 @layer base {

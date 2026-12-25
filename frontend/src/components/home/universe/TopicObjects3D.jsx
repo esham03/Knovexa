@@ -1,6 +1,6 @@
 import { Points, PointMaterial } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 
 function pseudoRandom(seed) {
@@ -212,19 +212,32 @@ export function BookToHeadStream({ count = 110, reducedMotion = false, isDark = 
     <Points ref={pointsRef} positions={positions} stride={3} frustumCulled={false}>
       <PointMaterial
         transparent
-        color={isDark ? '#1e293b' : '#061b2a'}
-        size={0.115}
+        color={isDark ? '#ffc928' : '#166534'}
+        size={0.125}
         sizeAttenuation
         depthWrite={false}
         blending={THREE.NormalBlending}
-        opacity={isDark ? 0.94 : 0.92}
+        opacity={isDark ? 0.94 : 0.95}
       />
     </Points>
   )
 }
 
+const NUCLEUS_OFFSETS = [
+  [0.045, 0.03, 0.02, true],
+  [-0.042, 0.025, -0.02, false],
+  [0.0, -0.045, 0.03, true],
+  [0.02, 0.01, -0.048, false],
+  [-0.025, -0.025, -0.03, true],
+  [0.035, -0.02, -0.025, false],
+]
+
+const ROLLER_OFFSETS = [-0.24, 0.24]
+const PIN_OFFSETS = [-0.18, -0.1, -0.02, 0.06, 0.14]
+const COLUMN_OFFSETS = [-0.21, -0.126, -0.042, 0.042, 0.126, 0.21]
+
 /* --- 1. Science: Metallic Clustered Nucleus Atom with Glassy Electron Shells --- */
-function ScienceObject({ isDark }) {
+function ScienceObject({ isDark, reducedMotion }) {
   const groupRef = useRef()
   const e1 = useRef()
   const e2 = useRef()
@@ -236,6 +249,7 @@ function ScienceObject({ isDark }) {
   const orbitColor = isDark ? '#93c5fd' : '#1a6284'
 
   useFrame(({ clock }) => {
+    if (reducedMotion) return
     const t = clock.getElapsedTime()
     if (groupRef.current) groupRef.current.rotation.y = t * 0.32
     if (e1.current) e1.current.position.set(Math.cos(t * 1.6) * 0.38, Math.sin(t * 1.6) * 0.38, 0)
@@ -243,19 +257,10 @@ function ScienceObject({ isDark }) {
     if (e3.current) e3.current.position.set(0, Math.cos(t * 1.8 + 4.2) * 0.38, Math.sin(t * 1.8 + 4.2) * 0.38)
   })
 
-  const nucleusOffsets = [
-    [0.045, 0.03, 0.02, true],
-    [-0.042, 0.025, -0.02, false],
-    [0.0, -0.045, 0.03, true],
-    [0.02, 0.01, -0.048, false],
-    [-0.025, -0.025, -0.03, true],
-    [0.035, -0.02, -0.025, false],
-  ]
-
   return (
     <group ref={groupRef} scale={0.92}>
       {/* Clustered proton/neutron nucleus */}
-      {nucleusOffsets.map(([x, y, z, isProton], idx) => (
+      {NUCLEUS_OFFSETS.map(([x, y, z, isProton], idx) => (
         <mesh key={idx} position={[x, y, z]}>
           <sphereGeometry args={[0.052, 20, 20]} />
           <meshStandardMaterial
@@ -313,16 +318,17 @@ function ScienceObject({ isDark }) {
 }
 
 /* --- 2. History: Detailed Calligraphy Parchment Scroll + Brass Rollers + Embossed Gold Coin --- */
-function HistoryObject({ isDark }) {
+function HistoryObject({ isDark, reducedMotion }) {
   const groupRef = useRef()
   const scrollTexture = useMemo(() => createScrollTexture(isDark), [isDark])
 
+  useEffect(() => () => scrollTexture.dispose(), [scrollTexture])
+
   useFrame(({ clock }) => {
+    if (reducedMotion || !groupRef.current) return
     const t = clock.getElapsedTime()
-    if (groupRef.current) {
-      groupRef.current.rotation.y = Math.sin(t * 0.45) * 0.35
-      groupRef.current.rotation.z = Math.sin(t * 0.7) * 0.05
-    }
+    groupRef.current.rotation.y = Math.sin(t * 0.45) * 0.35
+    groupRef.current.rotation.z = Math.sin(t * 0.7) * 0.05
   })
 
   return (
@@ -340,7 +346,7 @@ function HistoryObject({ isDark }) {
         />
       </mesh>
       {/* Turned wooden & brass scroll rollers */}
-      {[-0.24, 0.24].map((x) => (
+      {ROLLER_OFFSETS.map((x) => (
         <group key={x} position={[x, 0, 0]}>
           <mesh>
             <cylinderGeometry args={[0.036, 0.036, 0.39, 24]} />
@@ -372,13 +378,15 @@ function HistoryObject({ isDark }) {
 }
 
 /* --- 3. Geography: Realistic Textured Earth Globe in Brass Gimbal Cradle --- */
-function GeographyObject({ isDark }) {
+function GeographyObject({ isDark, reducedMotion }) {
   const globeRef = useRef()
   const earthTexture = useMemo(() => createEarthTexture(isDark), [isDark])
 
+  useEffect(() => () => earthTexture.dispose(), [earthTexture])
+
   useFrame(({ clock }) => {
-    const t = clock.getElapsedTime()
-    if (globeRef.current) globeRef.current.rotation.y = t * 0.28
+    if (reducedMotion || !globeRef.current) return
+    globeRef.current.rotation.y = clock.getElapsedTime() * 0.28
   })
 
   return (
@@ -420,19 +428,18 @@ function GeographyObject({ isDark }) {
 }
 
 /* --- 4. Technology: Realistic Silicon AI Processor Chip with Gold Pins --- */
-function TechnologyObject({ isDark }) {
+function TechnologyObject({ isDark, reducedMotion }) {
   const groupRef = useRef()
   const circuitTexture = useMemo(() => createCircuitTexture(isDark), [isDark])
 
-  useFrame(({ clock }) => {
-    const t = clock.getElapsedTime()
-    if (groupRef.current) {
-      groupRef.current.rotation.y = Math.sin(t * 0.5) * 0.45
-      groupRef.current.rotation.x = 0.25 + Math.cos(t * 0.4) * 0.12
-    }
-  })
+  useEffect(() => () => circuitTexture.dispose(), [circuitTexture])
 
-  const pinOffsets = [-0.18, -0.1, -0.02, 0.06, 0.14]
+  useFrame(({ clock }) => {
+    if (reducedMotion || !groupRef.current) return
+    const t = clock.getElapsedTime()
+    groupRef.current.rotation.y = Math.sin(t * 0.5) * 0.45
+    groupRef.current.rotation.x = 0.25 + Math.cos(t * 0.4) * 0.12
+  })
 
   return (
     <group ref={groupRef} scale={0.95}>
@@ -449,7 +456,7 @@ function TechnologyObject({ isDark }) {
         />
       </mesh>
       {/* Gold metallic pins on all 4 sides */}
-      {pinOffsets.map((p) => (
+      {PIN_OFFSETS.map((p) => (
         <group key={p}>
           <mesh position={[p, 0.265, 0]}>
             <boxGeometry args={[0.022, 0.055, 0.02]} />
@@ -474,17 +481,16 @@ function TechnologyObject({ isDark }) {
 }
 
 /* --- 5. Politics & Governance: Classical Marble Parliament Building --- */
-function PoliticsObject({ isDark }) {
+function PoliticsObject({ isDark, reducedMotion }) {
   const groupRef = useRef()
 
   useFrame(({ clock }) => {
-    const t = clock.getElapsedTime()
-    if (groupRef.current) groupRef.current.rotation.y = Math.sin(t * 0.38) * 0.42
+    if (reducedMotion || !groupRef.current) return
+    groupRef.current.rotation.y = Math.sin(clock.getElapsedTime() * 0.38) * 0.42
   })
 
   const marble = isDark ? '#ece5d6' : '#f1ede4'
   const trim = isDark ? '#d4af37' : '#0b3048'
-  const columnOffsets = [-0.21, -0.126, -0.042, 0.042, 0.126, 0.21]
 
   return (
     <group ref={groupRef} scale={0.92} position={[0, -0.05, 0]}>
@@ -503,7 +509,7 @@ function PoliticsObject({ isDark }) {
         <meshStandardMaterial color={isDark ? '#b8ad99' : '#d8d2c5'} roughness={0.55} />
       </mesh>
       {/* Fluted classical colonnade */}
-      {columnOffsets.map((x) => (
+      {COLUMN_OFFSETS.map((x) => (
         <mesh key={x} position={[x, -0.01, 0.095]}>
           <cylinderGeometry args={[0.02, 0.024, 0.22, 16]} />
           <meshStandardMaterial color={marble} roughness={0.32} />
@@ -533,15 +539,14 @@ function PoliticsObject({ isDark }) {
 }
 
 /* --- 6. General Knowledge: Realistic Glass Lightbulb with Glowing Tungsten Filament --- */
-function GeneralKnowledgeObject({ isDark }) {
+function GeneralKnowledgeObject({ isDark, reducedMotion }) {
   const groupRef = useRef()
 
   useFrame(({ clock }) => {
+    if (reducedMotion || !groupRef.current) return
     const t = clock.getElapsedTime()
-    if (groupRef.current) {
-      groupRef.current.rotation.y = t * 0.28
-      groupRef.current.rotation.z = Math.sin(t * 0.6) * 0.06
-    }
+    groupRef.current.rotation.y = t * 0.28
+    groupRef.current.rotation.z = Math.sin(t * 0.6) * 0.06
   })
 
   return (
@@ -621,7 +626,7 @@ export function OrbitingKnowledgeTopics({
           phase={idx * 1.15}
           reducedMotion={reducedMotion}
         >
-          <Component isDark={isDark} />
+          <Component isDark={isDark} reducedMotion={reducedMotion} />
         </FloatingTopicNode>
       ))}
     </group>

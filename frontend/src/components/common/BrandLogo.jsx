@@ -1,46 +1,39 @@
+import logoImg from '../../assets/knovexa-logo.jpg'
 import { cn } from '../../utils/cn'
 
 export function BrandLogo({ showTagline = false, compact = false, inverted = false, className = '' }) {
   return (
     <span className={cn('inline-flex items-center gap-2.5', className)}>
-      <svg
-        width={compact ? 28 : 34}
-        height={compact ? 28 : 34}
-        viewBox="0 0 36 36"
-        fill="none"
-        aria-hidden="true"
-        className="shrink-0"
-      >
-        <rect width="36" height="36" rx="10" fill={inverted ? 'rgba(255,255,255,0.12)' : '#0B3048'} stroke={inverted ? 'rgba(255,255,255,0.22)' : 'none'} />
-        <circle cx="18" cy="18" r="8.5" stroke="#F2F0E9" strokeOpacity="0.92" strokeWidth="1.6" />
-        <ellipse
-          cx="18"
-          cy="18"
-          rx="13"
-          ry="5.2"
-          transform="rotate(-24 18 18)"
-          stroke={inverted ? '#f5c96b' : '#2A7BA3'}
-          strokeWidth="1.6"
-        />
-        <circle cx="27.2" cy="13.8" r="2.6" fill="#B9F12F" />
-      </svg>
-      <span className="leading-tight">
+      <img
+        src={logoImg}
+        alt="KNOVEXA 3D logo"
+        width={compact ? 32 : 40}
+        height={compact ? 32 : 40}
+        className={cn(
+          'shrink-0 rounded-xl object-cover shadow-md',
+          compact ? 'h-8 w-8' : 'h-10 w-10',
+          inverted
+            ? 'ring-1 ring-[#ffc928]/35'
+            : 'ring-1 ring-[#1a3b6e]/20',
+        )}
+      />
+      <span className="flex flex-col justify-center leading-none">
         <span
           className={cn(
-            'font-heading block text-lg font-bold tracking-tight',
-            inverted ? 'text-[#f2f0e9]' : 'text-[var(--ks-text)]',
+            'font-heading block text-lg font-extrabold leading-none tracking-[0.06em]',
+            inverted ? 'text-[#f2f4f1]' : 'text-[var(--ks-text)]',
           )}
         >
-          KnowSphere
+          KNOVEXA
         </span>
         {showTagline && (
           <span
             className={cn(
-              'block text-[11px]',
-              inverted ? 'text-stone-300/80' : 'text-[var(--ks-text-muted)]',
+              'mt-1 block text-[11px] font-medium leading-none tracking-[0.03em]',
+              inverted ? 'text-[#d4d7d2]/85' : 'text-[var(--ks-text-muted)]',
             )}
           >
-            Learn Something New Every Day.
+            Ignite the Mind. Shape the Future.
           </span>
         )}
       </span>

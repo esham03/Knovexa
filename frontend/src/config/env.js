@@ -19,8 +19,8 @@ const parsePositiveInt = (value, fallback) => {
 const env = typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env : {}
 
 export const APP_CONFIG = {
-  name: 'KnowSphere',
-  tagline: 'Learn Something New Every Day.',
+  name: 'KNOVEXA',
+  tagline: 'Ignite the Mind. Shape the Future.',
   apiBaseUrl: (env.VITE_API_BASE_URL || DEFAULT_API_BASE_URL).replace(/\/+$/, ''),
   wsBaseUrl: env.VITE_WS_BASE_URL || DEFAULT_WS_BASE_URL,
   realtimeEnabled: parseBoolean(env.VITE_REALTIME_ENABLED, false),

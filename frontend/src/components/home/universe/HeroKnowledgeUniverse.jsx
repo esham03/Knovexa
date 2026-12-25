@@ -11,7 +11,7 @@ function detectWebGLSupport() {
     const canvas = document.createElement('canvas')
     return Boolean(
       window.WebGLRenderingContext &&
-        (canvas.getContext('webgl2') || canvas.getContext('webgl')),
+      (canvas.getContext('webgl2') || canvas.getContext('webgl')),
     )
   } catch {
     return false
@@ -66,37 +66,36 @@ export function HeroKnowledgeUniverse({ darkImageSrc, lightImageSrc, studentImag
   return (
     <section
       ref={sectionRef}
-      aria-label="KnowSphere 3D Knowledge Universe"
+      aria-label="KNOVEXA 3D Knowledge Universe"
       className={cn(
         'relative isolate flex h-screen min-h-[580px] max-h-[960px] w-full items-center justify-center overflow-hidden pt-20 pb-4 transition-colors duration-300',
-        isDark ? 'bg-[#080a0d]' : 'bg-[#dff3ea]',
+        isDark ? 'bg-[#121316]' : 'bg-[#dcebfa]',
       )}
     >
-      {/* Single seamless portrait layer — pure single background colour in both modes */}
-      <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-4 pt-20 pb-4">
-        <div className="relative flex h-full max-h-[760px] w-full max-w-[1160px] items-center justify-center">
-          {activeImageSrc && (
-            <img
-              key={isDark ? 'dark-student' : 'light-student'}
-              src={activeImageSrc}
-              alt="Young male student sitting cross-legged holding a glowing modern tablet"
-              className="h-full w-auto max-w-full object-contain object-center"
-              style={{
-                mixBlendMode: isDark ? 'lighten' : 'multiply',
-                filter: isDark ? undefined : 'brightness(1.2) contrast(1.12)',
-                maskImage: isDark
-                  ? 'linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%)'
-                  : 'radial-gradient(ellipse 56% 74% at 50% 52%, #000 40%, rgba(0,0,0,0.45) 70%, transparent 100%)',
-                WebkitMaskImage: isDark
-                  ? 'linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%)'
-                  : 'radial-gradient(ellipse 56% 74% at 50% 52%, #000 40%, rgba(0,0,0,0.45) 70%, transparent 100%)',
-              }}
-              loading="eager"
-              decoding="async"
-            />
-          )}
+      {/* Single seamless portrait layer — no isolated z-index wrapper so mix-blend-mode melts cleanly */}
+      {activeImageSrc && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4 pt-20 pb-4">
+          <img
+            key={isDark ? 'dark-student' : 'light-student'}
+            src={activeImageSrc}
+            alt="Young male student sitting cross-legged holding a glowing modern tablet"
+            className="h-full max-h-[760px] w-auto max-w-[1160px] object-contain object-center"
+            style={{
+              mixBlendMode: isDark ? 'lighten' : 'multiply',
+              filter: isDark ? undefined : 'brightness(1.2) contrast(1.1)',
+              maskImage: isDark
+                ? 'linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%)'
+                : 'radial-gradient(ellipse 62% 78% at 50% 52%, #000 48%, rgba(0,0,0,0.45) 74%, transparent 100%)',
+              WebkitMaskImage: isDark
+                ? 'linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%)'
+                : 'radial-gradient(ellipse 62% 78% at 50% 52%, #000 48%, rgba(0,0,0,0.45) 74%, transparent 100%)',
+            }}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+          />
         </div>
-      </div>
+      )}
 
       {/* Real-time WebGL particles & realistic sideways-arched 3D topic models */}
       <div className="pointer-events-none absolute inset-0 z-20">

@@ -1,5 +1,5 @@
 /**
- * Canonical TanStack Query key factories aligned with KnowSphere Phase 1 API domains.
+ * Canonical TanStack Query key factories aligned with KNOVEXA data domains.
  * Centralized keys prevent typos and enable targeted invalidation from LiveUpdateOrchestrator.
  */
 export const QUERY_KEYS = {

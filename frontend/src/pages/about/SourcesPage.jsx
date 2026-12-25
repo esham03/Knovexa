@@ -18,7 +18,7 @@ export default function SourcesPage() {
       <PageHeader
         eyebrow="Authoritative References"
         title="Trusted Sources"
-        description="Primary and academic reference institutions used across KnowSphere's educational library."
+        description="Primary and academic reference institutions used across KNOVEXA's educational library."
         breadcrumbs={[{ label: 'Home', to: ROUTES.HOME }, { label: 'Sources' }]}
       />
       <div className="grid gap-4 md:grid-cols-2">

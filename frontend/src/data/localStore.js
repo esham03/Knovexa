@@ -1,5 +1,5 @@
 /**
- * Lightweight localStorage persistence layer for KnowSphere (Frontend-Only Edition).
+ * Lightweight localStorage persistence layer for KNOVEXA (Frontend-Only Edition).
  * Stores bookmarks, quiz history, reading progress, and activity dates entirely on-device.
  */
 
@@ -51,7 +51,7 @@ export const localStore = {
 
   getProfile: () =>
     readJson(KEYS.PROFILE, {
-      full_name: 'KnowSphere Learner',
+      full_name: 'KNOVEXA Learner',
       bio: 'Exploring verified General Knowledge every day.',
       daily_goal: 3,
     }),

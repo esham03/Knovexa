@@ -1,5 +1,5 @@
 /**
- * Centralized route paths and navigation configuration for KnowSphere (Frontend-Only Edition).
+ * Centralized route paths and navigation configuration for KNOVEXA (Frontend-Only Edition).
  * All learning routes and the dashboard are publicly accessible with zero authentication.
  */
 export const ROUTES = {

@@ -38,8 +38,8 @@ function buildEducationPatternUri(strokeColor) {
   return `url("data:image/svg+xml,${encodeURIComponent(svg.trim())}")`
 }
 
-const DARK_PATTERN = buildEducationPatternUri('rgba(245, 201, 107, 0.08)')
-const LIGHT_PATTERN = buildEducationPatternUri('rgba(11, 48, 72, 0.08)')
+const DARK_PATTERN = buildEducationPatternUri('rgba(255, 201, 40, 0.14)')
+const LIGHT_PATTERN = buildEducationPatternUri('rgba(26, 59, 110, 0.19)')
 
 export function EducationBackdropWrapper({ children }) {
   const { isDark } = useTheme()
@@ -48,13 +48,13 @@ export function EducationBackdropWrapper({ children }) {
     <div
       className={cn(
         'relative w-full overflow-hidden transition-colors duration-300',
-        isDark ? 'bg-[#080a0d]' : 'bg-[#dff3ea]',
+        isDark ? 'bg-[#121316]' : 'bg-[#dcebfa]',
       )}
     >
       {/* Subtle repeating education line-art watermark — faded gently behind center text */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-65"
+        className="pointer-events-none absolute inset-0 opacity-90"
         style={{
           backgroundImage: isDark ? DARK_PATTERN : LIGHT_PATTERN,
           backgroundSize: '240px 240px',
