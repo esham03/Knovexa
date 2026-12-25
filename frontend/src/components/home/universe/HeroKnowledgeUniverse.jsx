@@ -100,7 +100,7 @@ export function HeroKnowledgeUniverse({ studentImageSrc }) {
           {studentImageSrc && (
             <img
               src={studentImageSrc}
-              alt="Young male student sitting cross-legged in a dark cosmic space reading a glowing golden hardcover book"
+              alt="Young male student sitting cross-legged in a dark cosmic space holding a glowing modern tablet"
               className="h-full w-full object-cover object-center sm:object-[50%_46%]"
               style={{
                 mixBlendMode: 'lighten',
